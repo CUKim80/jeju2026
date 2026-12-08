@@ -393,6 +393,100 @@
     font-size: 11px;
   }
 
+
+  /* Golf 3-Day Summary Card */
+  .golf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .golf-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+    background: #fcfefd;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .golf-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .golf-day-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .golf-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .badge-pending {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--accent-light);
+    color: #9a5209;
+    white-space: nowrap;
+  }
+  .golf-kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12.5px;
+    padding: 2.5px 0;
+  }
+  .golf-kv span { color: var(--text-muted); flex-shrink: 0; }
+  .golf-kv strong { color: var(--text); text-align: right; }
+  .golf-price-box {
+    background: var(--primary-light);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .golf-price-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 14px;
+  }
+  .golf-price-sub {
+    font-size: 11.5px;
+    color: #3d5a4b;
+    margin-top: 2px;
+  }
+  .golf-deadline {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    padding: 5px 8px;
+  }
+  .golf-deadline.info {
+    color: #8a4b08;
+    background: var(--accent-light);
+    border-color: #f5cfa0;
+  }
+
   /* Rental Car Card */
   .rental-grid {
     display: grid;
@@ -691,6 +785,70 @@
   .z-airport { background: #e0f2fe; color: #0369a1; }
   .z-haevichi { background: #dcfce7; color: #166534; }
   .z-lotte { background: #fef3c7; color: #92400e; }
+  .z-stay { background: #f3e8ff; color: #6b21a8; }
+  /* Category Section Headers inside Food Tabs */
+  .food-cat-section {
+    margin-bottom: 22px;
+  }
+  .food-cat-section:last-child { margin-bottom: 0; }
+  .food-cat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: #eef4f0;
+    border-left: 4px solid var(--primary);
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .food-cat-head.stay-head {
+    background: #f5effb;
+    border-left-color: #7e22ce;
+    color: #581c87;
+  }
+  .food-cat-count {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.8;
+  }
+  .stay-food-banner {
+    background: linear-gradient(135deg, #f6f0fc 0%, #eef6f1 100%);
+    border: 1px solid #d8c6ee;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .stay-food-banner h3 {
+    margin: 0 0 3px;
+    font-size: 15.5px;
+    color: #4c1d95;
+  }
+  .stay-food-banner p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+  .subcat-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .sc-morning { background: #e0f2fe; color: #0369a1; }
+  .sc-dinner { background: #fee2e2; color: #991b1b; }
+  .sc-lunch { background: #dcfce7; color: #166534; }
+  .sc-etc { background: #f3e8ff; color: #6b21a8; }
+
   .food-meta { font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0; }
   .food-menu {
     background: var(--surface-soft);
@@ -768,7 +926,7 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 780px) {
-    .flight-grid, .rental-grid, .food-grid, .kpi-grid, .form-grid { grid-template-columns: 1fr; }
+    .flight-grid, .rental-grid, .golf-grid, .food-grid, .kpi-grid, .form-grid { grid-template-columns: 1fr; }
     .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .quick-stats { width: 100%; justify-content: space-between; border-top: 1px solid #edf2ef; padding-top: 8px; }
     .q-stat { align-items: flex-start; }
@@ -817,7 +975,7 @@
       <div>
         <span class="hero-badge">2026.12.27(일) ~ 12.29(화) · 2박 3일 · 실시간 클라우드 공유</span>
         <h1>⛳ 제주 골프 &amp; 여행 일정표 · 4인 정산서</h1>
-        <p class="hero-sub">해비치 CC (12/28 11:46) · 롯데스카이힐 CC (12/29 08:15) · 실시간 N빵 자동 정산 &amp; 권역별 맛집</p>
+        <p class="hero-sub">3일 연속 골프 확정! 엘리시안제주 (12/27 11:27) · 해비치 (12/28 11:46) · 롯데스카이힐 (12/29 08:15)</p>
       </div>
     </div>
     <div class="member-pills">
@@ -832,7 +990,8 @@
   <div class="sticky-inner">
     <div class="tabs">
       <button type="button" class="tab-btn active" id="tab-btn-schedule" onclick="switchTab('schedule')">📅 일정 &amp; 4인 정산</button>
-      <button type="button" class="tab-btn" id="tab-btn-food" onclick="switchTab('food')">🍽️ 권역별 맛집 가이드</button>
+      <button type="button" class="tab-btn" id="tab-btn-stay-food" onclick="switchTab('stay-food')">🏨 숙소 인근 맛집</button>
+      <button type="button" class="tab-btn" id="tab-btn-food" onclick="switchTab('food')">🍽️ 공항·골프장 맛집</button>
     </div>
     <div class="quick-stats">
       <div class="q-stat">
@@ -914,10 +1073,13 @@
     </div>
 
     <div class="notice">
-      <span>☔</span>
+      <span>⛳</span>
       <div>
-        <strong>우천 플랜 안내:</strong> 27일(일)은 기본 제주 여행 일정이나, <strong>28일(월) 또는 29일(화) 우천 예보 시 27일(일) 골프로 일정 변경</strong> 예정입니다.
-        비용을 입력하고 지출자를 선택하면 하단 <strong>4인 자동 정산</strong>에 실시간 반영되며 4명 모두의 화면에 즉시 동기화됩니다.
+        <strong>3일 연속 골프 일정 확정 및 체크포인트:</strong>
+        ① <strong>엘리시안제주</strong> 취소마감 <strong>12/23(수) 17:00</strong> ·
+        ② <strong>해비치 CC</strong> 취소마감 <strong>12/25(금) 17:00</strong> ·
+        ③ <strong>롯데스카이힐 CC</strong> 제골조 제휴 그린피 <strong>선입금</strong> 및 신청 인원(<strong>3인 노캐디 vs 4인</strong>) 최종 확인 필요!
+        현장결제 항목은 결제 후 <strong>지출자</strong>를 선택하면 4인 정산 송금액에 바로 반영됩니다.
       </div>
     </div>
 
@@ -1071,6 +1233,146 @@
       </div>
     </div>
 
+    <div class="card" id="stay-card">
+      <div class="card-header">
+        <h2 class="card-title">🏨 숙소 예약 정보 (예약 완료)</h2>
+        <span class="badge-confirmed">에어비앤비 · 예약 완료</span>
+      </div>
+      <div class="card-body">
+        <div class="rental-grid">
+          <div class="rental-box">
+            <div class="rental-head">
+              <strong>에어비앤비 숙소 (2박 3일)</strong>
+              <span class="badge-pending">상세 주소 추후 안내</span>
+            </div>
+            <div class="rental-kv"><span>예약 플랫폼</span><strong>에어비앤비 (Airbnb)</strong></div>
+            <div class="rental-kv"><span>숙박 일정</span><strong>12/27(일) ~ 12/29(화) · 2박</strong></div>
+            <div class="rental-kv"><span>위치 (인근 기준)</span><strong>제주 서귀포시 상효로 39 인근</strong></div>
+            <div class="rental-kv"><span>상세 주소</span><strong>추후 확정 시 업데이트 예정</strong></div>
+            <div class="rental-links">
+              <a class="map-btn map-naver" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%83%81%ED%9A%A8%EB%A1%9C%2039" target="_blank" rel="noopener">N 상효로 39 인근 네이버지도</a>
+              <a class="map-btn map-kakao" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%83%81%ED%9A%A8%EB%A1%9C%2039" target="_blank" rel="noopener">K 카카오맵</a>
+            </div>
+          </div>
+
+          <div class="rental-box">
+            <div class="rental-head">
+              <strong>위치 기준 3일 골프장 이동 동선</strong>
+              <span style="font-size:12px; color:var(--text-muted);">서귀포시 상효동 방면</span>
+            </div>
+            <div class="rental-kv"><span>Day 1 (12/27)</span><strong>엘리시안제주(애월) → 숙소 체크인</strong></div>
+            <div class="rental-kv"><span>Day 2 (12/28)</span><strong>숙소 → 해비치 CC(표선 · 11:46)</strong></div>
+            <div class="rental-kv"><span>Day 3 (12/29)</span><strong>숙소 → 롯데스카이힐(중문 · 08:15)</strong></div>
+            <div class="rental-kv"><span>숙박 비용 정산</span><strong>하단 사전 준비 비용 표에 금액·지출자 입력</strong></div>
+          </div>
+        </div>
+
+        <div class="rental-footer">
+          <span>📍 상세 주소와 숙박 결제 금액이 확정되면 하단 정산표에서 바로 수정해 4명이 실시간 공유할 수 있습니다.</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="openStayFoods()">🍽️ 숙소 인근 맛집 보기</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="applyStayToSchedule()">🏨 정산표에 숙소 정보 반영</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="golf-card">
+      <div class="card-header">
+        <h2 class="card-title">⛳ 3일 골프장 예약 현황 (전 일정 골프 확정)</h2>
+        <span class="badge-confirmed">12/27 · 12/28 · 12/29</span>
+      </div>
+      <div class="card-body">
+        <div class="golf-grid">
+          <!-- Day 1: Elysian Jeju -->
+          <div class="golf-box">
+            <div>
+              <div class="golf-head">
+                <div>
+                  <span class="golf-day-tag">Day 1 · 12/27(일) 11:27</span>
+                  <div class="golf-name">엘리시안제주 CC</div>
+                </div>
+                <span class="badge-confirmed">예약완료</span>
+              </div>
+              <div class="golf-kv"><span>코스 / 홀</span><strong>CAMPO (대중형) · 18홀</strong></div>
+              <div class="golf-kv"><span>인원 / 구분</span><strong>4인 · 일반 예약</strong></div>
+              <div class="golf-kv"><span>조건 / 결제</span><strong>그린피 · 현장결제</strong></div>
+            </div>
+            <div>
+              <div class="golf-price-box">
+                <div class="golf-price-main"><span>총 현장 결제 (그린피)</span><span>560,000원</span></div>
+                <div class="golf-price-sub">1인당 140,000원 · 카트비/캐디피 별도</div>
+              </div>
+              <div class="golf-deadline" style="margin-top:8px;">⏰ 취소 기한: 12/23(수) 17:00</div>
+              <div class="rental-links">
+                <a class="map-btn map-naver" href="https://map.naver.com/p/search/%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88%EC%A0%9C%EC%A3%BC%20CC" target="_blank" rel="noopener">N 네이버지도</a>
+                <a class="map-btn map-kakao" href="https://map.kakao.com/?q=%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88%EC%A0%9C%EC%A3%BC%20CC" target="_blank" rel="noopener">K 카카오맵</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 2: Haevichi Jeju -->
+          <div class="golf-box">
+            <div>
+              <div class="golf-head">
+                <div>
+                  <span class="golf-day-tag">Day 2 · 12/28(월) 11:46</span>
+                  <div class="golf-name">해비치컨트리클럽 제주</div>
+                </div>
+                <span class="badge-confirmed">예약완료</span>
+              </div>
+              <div class="golf-kv"><span>코스 / 홀</span><strong>스카이 · 18홀 (회원/대중)</strong></div>
+              <div class="golf-kv"><span>예약자 / 번호</span><strong>임종현 · <span class="code-chip">24813366</span></strong></div>
+              <div class="golf-kv"><span>조건 / 결제</span><strong>캐디동반+★볼지급★ · 현장</strong></div>
+            </div>
+            <div>
+              <div class="golf-price-box">
+                <div class="golf-price-main"><span>4인 기준 (그린피)</span><span>520,000원</span></div>
+                <div class="golf-price-sub">1인 130,000원 (환급할인) · 카트/캐디피 별도</div>
+              </div>
+              <div class="golf-deadline" style="margin-top:8px;">⏰ 취소 기한: 12/25(금) 17:00</div>
+              <div class="rental-links">
+                <a class="map-btn map-naver" href="https://map.naver.com/p/search/%ED%95%B4%EB%B9%84%EC%B9%98%EC%BB%A8%ED%8A%B8%EB%A6%AC%ED%81%B4%EB%9F%BD%20%EC%A0%9C%EC%A3%BC" target="_blank" rel="noopener">N 네이버지도</a>
+                <a class="map-btn map-kakao" href="https://map.kakao.com/?q=%ED%95%B4%EB%B9%84%EC%B9%98%EC%BB%A8%ED%8A%B8%EB%A6%AC%ED%81%B4%EB%9F%BD%20%EC%A0%9C%EC%A3%BC" target="_blank" rel="noopener">K 카카오맵</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 3: Lotte Skyhill Jeju -->
+          <div class="golf-box">
+            <div>
+              <div class="golf-head">
+                <div>
+                  <span class="golf-day-tag">Day 3 · 12/29(화) 08:15</span>
+                  <div class="golf-name">롯데스카이힐 제주 CC</div>
+                </div>
+                <span class="badge-pending">제골조 제휴</span>
+              </div>
+              <div class="golf-kv"><span>코스 / 조건</span><strong>대중제 · 노캐디 (임종현 신청)</strong></div>
+              <div class="golf-kv"><span>그린피 결제</span><strong>선입금 (제휴 특가)</strong></div>
+              <div class="golf-kv"><span>선입금 계좌</span><strong>제주은행 <span class="code-chip">700100544009</span></strong></div>
+            </div>
+            <div>
+              <div class="golf-price-box">
+                <div class="golf-price-main"><span>카트비 (팀당)</span><span>100,000원</span></div>
+                <div class="golf-price-sub">예금주: 제이씨엔터 · 노캐디 진행 시 캐디피 없음</div>
+              </div>
+              <div class="golf-deadline info" style="margin-top:8px;">📌 신청 '3인 노캐디' → 4인 최종 여부 및 그린피 단가 확인</div>
+              <div class="rental-links">
+                <a class="map-btn map-naver" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EC%8A%A4%EC%B9%B4%EC%9D%B4%ED%9E%90%20%EC%A0%9C%EC%A3%BC%20CC" target="_blank" rel="noopener">N 네이버지도</a>
+                <a class="map-btn map-kakao" href="https://map.kakao.com/?q=%EB%A1%AF%EB%8D%B0%EC%8A%A4%EC%B9%B4%EC%9D%B4%ED%9E%90%20%EC%A0%9C%EC%A3%BC%20CC" target="_blank" rel="noopener">K 카카오맵</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rental-footer">
+          <span>🏌️ 확인된 그린피/카트비 합계: <strong>1,180,000원</strong> (엘리시안 56만 + 해비치 52만 + 롯데 카트 10만 / 롯데 그린피·기타 카트/캐디피 추가 입력)</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyGolfToSchedule()">⛳ 정산표에 3일 골프 일정·금액 반영</button>
+        </div>
+      </div>
+    </div>
+
     <div id="days-container"></div>
 
     <div class="card" id="settlement-card">
@@ -1104,27 +1406,91 @@
 
   </section>
 
+  <!-- ==================== SHEET 2: STAY NEARBY RESTAURANTS (SEPARATE CATEGORY) ==================== -->
+  <section id="sheet-stay-food" class="sheet">
+
+    <div class="stay-food-banner">
+      <div>
+        <h3>🏨 숙소 인근 맛집 (서귀포시 상효로 39 · 상효동·토평동)</h3>
+        <p>에어비앤비 숙소 기준 상효로·중산간동로·토평로 생활권 식당들을 시간대/목적별로 정리했습니다.</p>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <a class="map-btn map-naver" style="padding:6px 12px;" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%83%81%ED%9A%A8%EB%A1%9C%2039" target="_blank" rel="noopener">N 상효로 39 네이버지도</a>
+        <a class="map-btn map-kakao" style="padding:6px 12px;" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C%20%EC%83%81%ED%9A%A8%EB%A1%9C%2039" target="_blank" rel="noopener">K 카카오맵</a>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" data-stay-sub="all" onclick="setStayFoodFilter('all')">전체</button>
+        <button type="button" class="filter-btn" data-stay-sub="morning" onclick="setStayFoodFilter('morning')">🌅 아침·해장</button>
+        <button type="button" class="filter-btn" data-stay-sub="dinner" onclick="setStayFoodFilter('dinner')">🥩 저녁 회식 (흑돼지·갈비)</button>
+        <button type="button" class="filter-btn" data-stay-sub="lunch" onclick="setStayFoodFilter('lunch')">🍚 점심·도민 한식</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="toggleAddStayFoodForm()">+ 숙소 인근 맛집 추가</button>
+    </div>
+
+    <div class="add-food-box" id="add-stay-food-box">
+      <h3 style="margin:0 0 12px; font-size:15px;">🏨 숙소 인근 맛집 직접 추가</h3>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>세부 분류</label>
+          <select class="sel" id="sf-subcat">
+            <option value="morning">🌅 아침·해장</option>
+            <option value="dinner">🥩 저녁 회식 (흑돼지·갈비)</option>
+            <option value="lunch">🍚 점심·도민 한식</option>
+            <option value="etc">🍽️ 기타 / 카페·술집</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>식당 이름 *</label>
+          <input type="text" class="inp" id="sf-name" placeholder="예: 토평 흑돼지집">
+        </div>
+        <div class="form-field">
+          <label>위치 / 기준 거리</label>
+          <input type="text" class="inp" id="sf-loc" placeholder="예: 서귀포시 토평동 · 숙소 인근">
+        </div>
+        <div class="form-field">
+          <label>대표 메뉴</label>
+          <input type="text" class="inp" id="sf-menu" placeholder="예: 흑돼지, 김치찌개">
+        </div>
+        <div class="form-field" style="grid-column: 1 / -1;">
+          <label>추천 포인트 / 영업시간 메모</label>
+          <input type="text" class="inp" id="sf-tip" placeholder="예: 저녁 예약 가능, 휴무일 확인">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" onclick="toggleAddStayFoodForm()">취소</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomStayFood()">저장하기</button>
+      </div>
+    </div>
+
+    <div id="stay-food-container"></div>
+
+  </section>
+
+  <!-- ==================== SHEET 3: AIRPORT & GOLF COURSE RESTAURANTS ==================== -->
   <section id="sheet-food" class="sheet">
 
     <div class="filter-bar">
       <div class="filter-pills">
-        <button type="button" class="filter-btn active" data-zone="all" onclick="setFoodFilter('all')">전체 (18+)</button>
+        <button type="button" class="filter-btn active" data-zone="all" onclick="setFoodFilter('all')">전체 (공항·골프장)</button>
         <button type="button" class="filter-btn" data-zone="airport" onclick="setFoodFilter('airport')">✈️ 제주공항 인근</button>
         <button type="button" class="filter-btn" data-zone="haevichi" onclick="setFoodFilter('haevichi')">⛳ 해비치 CC 인근 (표선)</button>
         <button type="button" class="filter-btn" data-zone="lotte" onclick="setFoodFilter('lotte')">⛳ 롯데스카이힐 CC 인근 (중문)</button>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="toggleAddFoodForm()">+ 나만의 맛집 추가</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="toggleAddFoodForm()">+ 공항·골프장 맛집 추가</button>
     </div>
 
     <div class="add-food-box" id="add-food-box">
-      <h3 style="margin:0 0 12px; font-size:15px;">🍽️ 추천 맛집 직접 추가</h3>
+      <h3 style="margin:0 0 12px; font-size:15px;">🍽️ 공항·골프장 맛집 직접 추가</h3>
       <div class="form-grid">
         <div class="form-field">
           <label>권역 선택</label>
           <select class="sel" id="nf-zone">
-            <option value="airport">제주공항 인근</option>
-            <option value="haevichi">해비치 CC 인근 (표선)</option>
-            <option value="lotte">롯데스카이힐 CC 인근 (중문)</option>
+            <option value="airport">✈️ 제주공항 인근</option>
+            <option value="haevichi">⛳ 해비치 CC 인근 (표선)</option>
+            <option value="lotte">⛳ 롯데스카이힐 CC 인근 (중문)</option>
           </select>
         </div>
         <div class="form-field">
@@ -1150,7 +1516,7 @@
       </div>
     </div>
 
-    <div class="food-grid" id="food-grid"></div>
+    <div id="food-grid-container"></div>
 
   </section>
 
@@ -1181,10 +1547,10 @@
   ];
 
   var DAY_SECTIONS = [
-    { key: 'pre', title: '📌 사전 예약 및 공동 준비 비용', subtitle: '숙박 · 렌터카 · 골프장 예약금 등' },
-    { key: 'd1',  title: '🗓️ Day 1 · 12월 27일 (일)', subtitle: '제주 합류 & 자유 여행 (28·29일 우천 시 골프 대체)' },
-    { key: 'd2',  title: '⛳ Day 2 · 12월 28일 (월)', subtitle: '제주해비치 CC (11:46 티오프)' },
-    { key: 'd3',  title: '⛳ Day 3 · 12월 29일 (화)', subtitle: '제주 롯데스카이힐 CC (08:15 티오프) & 귀가' }
+    { key: 'pre', title: '📌 사전 예약 및 공동 준비 비용', subtitle: '렌터카(확정) · 에어비앤비 숙소(확정) · 선입금 골프 그린피 등' },
+    { key: 'd1',  title: '⛳ Day 1 · 12월 27일 (일)', subtitle: '제주 합류 & 엘리시안제주 CC (11:27 티오프 · CAMPO 대중형 18홀)' },
+    { key: 'd2',  title: '⛳ Day 2 · 12월 28일 (월)', subtitle: '해비치컨트리클럽 제주 (11:46 티오프 · 스카이 18홀)' },
+    { key: 'd3',  title: '⛳ Day 3 · 12월 29일 (화)', subtitle: '롯데스카이힐 제주 CC (08:15 티오프 · 대중제 노캐디) & 귀가' }
   ];
 
   var MEAL_SLOTS = [
@@ -1201,26 +1567,38 @@
 
   var DEFAULT_ITEMS = [
     { id: 'pre_1', day: 'pre', time: '08:00', cat: '이동', title: '렌터카 · 카니발 4세대 F/L 9인승 (퍼시픽렌터카)', memo: '카모아 RB2424495 · 12/27 08:00~12/29 18:00 · 완전자차', cost: 137820, payer: '김철웅' },
-    { id: 'pre_2', day: 'pre', time: '사전', cat: '숙박', title: '숙소 2박 예약 (12/27~29)', memo: '위치 확정 후 업데이트', cost: 0, payer: '' },
+    { id: 'pre_2', day: 'pre', time: '사전', cat: '숙박', title: '숙소 · 에어비앤비 2박 (서귀포시 상효로 39 인근)', memo: '에어비앤비 예약 완료 · 12/27~29 · 상세 주소 추후 업데이트 (금액·지출자 입력)', cost: 0, payer: '' },
     { id: 'd1_1', day: 'd1', time: '08:15', cat: '이동', title: '제주공항 합류 및 퍼시픽렌터카 픽업', memo: '김포팀 08:05 · 부산팀 08:15 도착 → 셔틀로 카니발 인수 (예약 RB2424495)', cost: 0, payer: '' },
-    { id: 'meal_d1_b', day: 'd1', time: '08:40', cat: '식사', title: '27일 조식 (업데이트 예정)', memo: '공항 인근 해장국·국수 추천 (맛집 탭에서 바로 반영 가능)', cost: 0, payer: '' },
-    { id: 'd1_2', day: 'd1', time: '10:30', cat: '일정', title: '제주 여행 코스 (오전)', memo: '28·29일 우천 예보 시 27일 골프로 변경', cost: 0, payer: '' },
-    { id: 'meal_d1_l', day: 'd1', time: '12:30', cat: '식사', title: '27일 중식 (업데이트 예정)', memo: '맛집 탭에서 선택 후 일정 반영', cost: 0, payer: '' },
-    { id: 'd1_3', day: 'd1', time: '14:30', cat: '일정', title: '제주 여행 / 카페 & 숙소 체크인', memo: '동선 확정 후 업데이트', cost: 0, payer: '' },
+    { id: 'meal_d1_b', day: 'd1', time: '08:50', cat: '식사', title: '27일 조식 (업데이트 예정)', memo: '공항→엘리시안(애월) 이동 동선 해장국·국수 추천', cost: 0, payer: '' },
+    { id: 'd1_2', day: 'd1', time: '11:27', cat: '골프', title: '엘리시안제주 CC 라운딩 (11:27 · CAMPO 18홀)', memo: '4인 그린피 현장결제(1인 14만) · 취소마감 12/23 17시 · 카트/캐디피 별도', cost: 560000, payer: '' },
+    { id: 'meal_d1_l', day: 'd1', time: '14:00', cat: '식사', title: '27일 중식 / 그늘집 (업데이트 예정)', memo: '11:27 티오프 기준 스타트 전 식사 또는 그늘집', cost: 0, payer: '' },
+    { id: 'd1_3', day: 'd1', time: '16:30', cat: '일정', title: '라운딩 종료 & 에어비앤비 숙소 체크인', memo: '서귀포시 상효로 39 인근 (상세 주소 추후 업데이트)', cost: 0, payer: '' },
     { id: 'meal_d1_d', day: 'd1', time: '18:30', cat: '식사', title: '27일 석식 (업데이트 예정)', memo: '흑돼지 또는 회 추천', cost: 0, payer: '' },
     { id: 'meal_d2_b', day: 'd2', time: '09:00', cat: '식사', title: '28일 조식 (업데이트 예정)', memo: '표선/해비치 CC 이동 동선 고려', cost: 0, payer: '' },
-    { id: 'd2_golf', day: 'd2', time: '11:46', cat: '골프', title: '제주해비치 CC 라운딩 (11:46 티오프)', memo: '그린피 + 카트비 + 캐디피 입력 (최소 40분 전 도착)', cost: 0, payer: '' },
+    { id: 'd2_golf', day: 'd2', time: '11:46', cat: '골프', title: '해비치컨트리클럽 제주 라운딩 (11:46 · 스카이 18홀)', memo: '예약 임종현(24813366) · 1인 13만×4인 현장결제 · 캐디동반+볼지급 · 취소 12/25 17시', cost: 520000, payer: '' },
     { id: 'meal_d2_l', day: 'd2', time: '14:00', cat: '식사', title: '28일 중식 / 그늘집 (업데이트 예정)', memo: '11:46 티오프 기준 스타트 전 식사 또는 그늘집', cost: 0, payer: '' },
     { id: 'meal_d2_d', day: 'd2', time: '18:30', cat: '식사', title: '28일 석식 (업데이트 예정)', memo: '표선 또는 중문 이동 후 저녁 식사', cost: 0, payer: '' },
     { id: 'meal_d3_b', day: 'd3', time: '06:40', cat: '식사', title: '29일 조식 (업데이트 예정)', memo: '이른 티오프 · 클럽하우스 또는 중문 아침식사', cost: 0, payer: '' },
-    { id: 'd3_golf', day: 'd3', time: '08:15', cat: '골프', title: '제주 롯데스카이힐 CC 라운딩 (08:15 티오프)', memo: '그린피 + 카트비 + 캐디피 입력 (07:35 도착 권장)', cost: 0, payer: '' },
+    { id: 'd3_golf', day: 'd3', time: '08:15', cat: '골프', title: '롯데스카이힐 제주 CC 그린피 (08:15 · 대중제 노캐디)', memo: '제골조 제휴(임종현 신청·3인/4인 확인) · 선입금: 제주은행 700100544009 제이씨엔터 (단가 입력)', cost: 0, payer: '' },
+    { id: 'd3_cart', day: 'd3', time: '08:15', cat: '골프', title: '롯데스카이힐 제주 CC 카트비 (팀당)', memo: '팀당 100,000원 · 대중제 노캐디 진행 시 캐디피 없음', cost: 100000, payer: '' },
     { id: 'meal_d3_l', day: 'd3', time: '13:30', cat: '식사', title: '29일 중식 (업데이트 예정)', memo: '라운딩 종료 후 중문·안덕권 맛집', cost: 0, payer: '' },
     { id: 'd3_free', day: 'd3', time: '15:00', cat: '일정', title: '기념품 쇼핑 / 카페 & 렌터카 반납', memo: '주유 후 17:30~18:00 퍼시픽렌터카 본사 반납 (18:00 마감)', cost: 0, payer: '' },
     { id: 'meal_d3_d', day: 'd3', time: '17:40', cat: '식사', title: '29일 석식 (업데이트 예정)', memo: '공항 인근 이른 저녁 또는 공항 내 식사', cost: 0, payer: '' },
     { id: 'd3_fly', day: 'd3', time: '19:20', cat: '이동', title: '제주공항 출발 (김포팀 BX8424 / 부산팀 진에어)', memo: '양 팀 19:20 동시 출발 · 수하물(골프백) 미리 위탁', cost: 0, payer: '' }
   ];
 
-  var DEFAULT_FOODS = [
+  var STAY_FOODS = [
+    { id: 'fs1', zone: 'stay', subcat: 'morning', name: '불차돌해장국', loc: '중산간동로 7815 · 상효로 39(제스코마트) 건너편', menu: '불차돌해장국, 소고기해장국', tip: '06:00~16:00 (2·4주 화요일 휴무 참고) / 이른 아침 조식·해장 최적.' },
+    { id: 'fs2', zone: 'stay', subcat: 'morning', name: '순대이야기', loc: '중산간동로 7811 (토평동 2364-9) · 제스코마트 건너편', menu: '제주식 순대국밥, 모듬순대', tip: '10:00~20:00 (브레이크 15~17시, 일요일 휴무 참고) / 서귀포 인기 순대국밥.' },
+    { id: 'fs6', zone: 'stay', subcat: 'morning', name: '오가네전복설렁탕 서귀포본점', loc: '서귀포시 토평동 1283-2 · 토평동', menu: '전복설렁탕, 전복죽, 전복구이, 전복물회냉면', tip: '08:00~20:00 (1·3주 수요일 휴무) / 28일(월) 해비치 출발 전 아침식사 추천.' },
+    { id: 'fs3', zone: 'stay', subcat: 'dinner', name: '토평골', loc: '중산간동로 7715 · 상효로 39(제스코마트) 인근', menu: '제주산 흑돼지 숯불구이, 푸른콩 된장찌개', tip: '16:30~21:00 / 신선한 쌈채소와 흑돼지. 저녁 회식 후 숙소 이동 편리.' },
+    { id: 'fs4', zone: 'stay', subcat: 'dinner', name: '상록식당', loc: '서귀포시 토평로 24 · 토평사거리 인근', menu: '연탄 고추장 양념삼겹살, 흑돼지 구이', tip: '16:00~22:00 (화요일 휴무) / 도민 노포 고깃집. 27일(일)·28일(월) 저녁 추천.' },
+    { id: 'fs7', zone: 'stay', subcat: 'dinner', name: '토평해뜨는집', loc: '서귀포시 토평동 · 숙소 인근', menu: '돼지 생갈비, 구이류', tip: '11:30~21:30 / 토평동 현지인 단골 생갈비 맛집. 4인 저녁 모임 추천.' },
+    { id: 'fs5', zone: 'stay', subcat: 'lunch', name: '동성식당', loc: '서귀포시 토평동 1290 (토평남로 109) · 토평동', menu: '제주식 오겹살 두루치기, 돔베고기', tip: '10:00~21:00 / 도민 단골 두루치기 맛집. 볶음밥까지 든든한 식사.' },
+    { id: 'fs8', zone: 'stay', subcat: 'lunch', name: '우리한식당', loc: '서귀포시 상효로 149 (상효동 910-3) · 상효로 선상', menu: '한식 정식, 우렁 제육쌈밥', tip: '11:00~15:00 (점심 위주) / 같은 상효로 선상의 도민 한정식 맛집.' }
+  ];
+
+  var DEFAULT_FOODS = STAY_FOODS.concat([
     { id: 'f1', zone: 'airport', name: '우진해장국', loc: '제주시 삼도2동 · 공항 10분', menu: '고사리육개장, 몸국, 녹두빈대떡', tip: '06:00~22:00 / 제주 대표 아침 해장국. 웨이팅 있으나 회전 빠름.' },
     { id: 'f2', zone: 'airport', name: '은희네해장국 (본점)', loc: '제주시 이도이동 · 공항 15분', menu: '소고기선지해장국, 내장탕', tip: '06:00~15:00 / 얼큰하고 깔끔한 국물. 27일 조식으로 추천.' },
     { id: 'f3', zone: 'airport', name: '자매국수 (이호점)', loc: '제주시 항골남길 · 공항 10분', menu: '고기국수, 비빔국수, 돔베고기', tip: '주차장 넓고 쾌적. 캐치테이블 사전 예약 가능.' },
@@ -1239,12 +1617,13 @@
     { id: 'f16', zone: 'lotte', name: '덕성원 (중문점)', loc: '서귀포시 중문 · 롯데스카이힐 10분', menu: '꽃게짬뽕, 게살볶음밥, 탕수육', tip: '제주 노포 중식당. 라운딩 후 얼큰한 짬뽕으로 해장하기 좋음.' },
     { id: 'f17', zone: 'lotte', name: '해심가든', loc: '서귀포시 중문동 · 롯데스카이힐 10분', menu: '돼지생갈비, 양념갈비, 된장찌개', tip: '도민·골퍼들이 극찬하는 중문 생갈비 노포. 28일 저녁 추천.' },
     { id: 'f18', zone: 'lotte', name: '숙성도 (중문점)', loc: '서귀포시 중문관광로 · 롯데스카이힐 10분', menu: '교차숙성 흑돼지 모둠, 갈치속젓', tip: '중문 숙소 이용 시 저녁 회식 베스트. 원격 웨이팅 확인.' }
-  ];
+  ]);
 
-  var state = { items: [], foods: [] };
+  var state = { items: [], foods: [], meta: {} };
   var cloudCfg = { databaseURL: HARDCODED_DB_URL, roomId: HARDCODED_ROOM_ID };
   var myIdentity = '익명';
   var currentFoodFilter = 'all';
+  var currentStayFoodFilter = 'all';
 
   var eventSource = null;
   var pollTimer = null;
@@ -1418,6 +1797,240 @@
     showToast('🚗 렌터카 확정 금액(137,820원 · 김철웅)을 정산표에 반영했습니다!');
   };
 
+
+  var CONFIRMED_GOLF = {
+    d1: {
+      id: 'd1_2', day: 'd1', time: '11:27', cat: '골프',
+      title: '엘리시안제주 CC 라운딩 (11:27 · CAMPO 18홀)',
+      memo: '4인 그린피 현장결제(1인 14만) · 취소마감 12/23 17시 · 카트/캐디피 별도',
+      cost: 560000
+    },
+    d1_after: {
+      id: 'd1_3', time: '16:30', title: '라운딩 종료 & 에어비앤비 숙소 체크인', memo: '서귀포시 상효로 39 인근 (상세 주소 추후 업데이트)'
+    },
+    d2: {
+      id: 'd2_golf', day: 'd2', time: '11:46', cat: '골프',
+      title: '해비치컨트리클럽 제주 라운딩 (11:46 · 스카이 18홀)',
+      memo: '예약 임종현(24813366) · 1인 13만×4인 현장결제 · 캐디동반+볼지급 · 취소 12/25 17시',
+      cost: 520000
+    },
+    d3: {
+      id: 'd3_golf', day: 'd3', time: '08:15', cat: '골프',
+      title: '롯데스카이힐 제주 CC 그린피 (08:15 · 대중제 노캐디)',
+      memo: '제골조 제휴(임종현 신청·3인/4인 확인) · 선입금: 제주은행 700100544009 제이씨엔터 (단가 입력)',
+      cost: 0
+    },
+    d3_cart: {
+      id: 'd3_cart', day: 'd3', time: '08:15', cat: '골프',
+      title: '롯데스카이힐 제주 CC 카트비 (팀당)',
+      memo: '팀당 100,000원 · 대중제 노캐디 진행 시 캐디피 없음',
+      cost: 100000
+    }
+  };
+
+  function upgradeConfirmedGolfIfNeeded(forceOverwrite) {
+    if (!state.meta || typeof state.meta !== 'object') state.meta = {};
+    if (!forceOverwrite && state.meta.golf3DaysV1) return false;
+
+    var changed = false;
+
+    // Day 1: Elysian Jeju
+    var d1Row = state.items.find(function(x) { return x.id === 'd1_2'; });
+    if (d1Row) {
+      if (forceOverwrite || (Number(d1Row.cost || 0) === 0 && !d1Row.payer)) {
+        d1Row.time = CONFIRMED_GOLF.d1.time;
+        d1Row.cat = CONFIRMED_GOLF.d1.cat;
+        d1Row.title = CONFIRMED_GOLF.d1.title;
+        d1Row.memo = CONFIRMED_GOLF.d1.memo;
+        d1Row.cost = CONFIRMED_GOLF.d1.cost;
+        changed = true;
+      }
+    } else {
+      state.items.push({
+        id: 'd1_2', day: 'd1', time: CONFIRMED_GOLF.d1.time, cat: '골프',
+        title: CONFIRMED_GOLF.d1.title, memo: CONFIRMED_GOLF.d1.memo, cost: CONFIRMED_GOLF.d1.cost, payer: ''
+      });
+      changed = true;
+    }
+
+    var d1After = state.items.find(function(x) { return x.id === 'd1_3'; });
+    if (d1After && (forceOverwrite || (Number(d1After.cost || 0) === 0 && String(d1After.title || '').indexOf('제주 여행') !== -1))) {
+      d1After.time = CONFIRMED_GOLF.d1_after.time;
+      d1After.title = CONFIRMED_GOLF.d1_after.title;
+      d1After.memo = CONFIRMED_GOLF.d1_after.memo;
+      changed = true;
+    }
+
+    // Day 2: Haevichi Jeju
+    var d2Row = state.items.find(function(x) { return x.id === 'd2_golf'; });
+    if (d2Row) {
+      if (forceOverwrite || (Number(d2Row.cost || 0) === 0 && !d2Row.payer)) {
+        d2Row.time = CONFIRMED_GOLF.d2.time;
+        d2Row.cat = CONFIRMED_GOLF.d2.cat;
+        d2Row.title = CONFIRMED_GOLF.d2.title;
+        d2Row.memo = CONFIRMED_GOLF.d2.memo;
+        d2Row.cost = CONFIRMED_GOLF.d2.cost;
+        changed = true;
+      }
+    } else {
+      state.items.push({
+        id: 'd2_golf', day: 'd2', time: CONFIRMED_GOLF.d2.time, cat: '골프',
+        title: CONFIRMED_GOLF.d2.title, memo: CONFIRMED_GOLF.d2.memo, cost: CONFIRMED_GOLF.d2.cost, payer: ''
+      });
+      changed = true;
+    }
+
+    // Day 3: Lotte Skyhill Green Fee + Cart Fee
+    var d3Row = state.items.find(function(x) { return x.id === 'd3_golf'; });
+    if (d3Row) {
+      if (forceOverwrite || (Number(d3Row.cost || 0) === 0 && !d3Row.payer)) {
+        d3Row.time = CONFIRMED_GOLF.d3.time;
+        d3Row.cat = CONFIRMED_GOLF.d3.cat;
+        d3Row.title = CONFIRMED_GOLF.d3.title;
+        d3Row.memo = CONFIRMED_GOLF.d3.memo;
+        changed = true;
+      }
+    } else {
+      state.items.push({
+        id: 'd3_golf', day: 'd3', time: CONFIRMED_GOLF.d3.time, cat: '골프',
+        title: CONFIRMED_GOLF.d3.title, memo: CONFIRMED_GOLF.d3.memo, cost: 0, payer: ''
+      });
+      changed = true;
+    }
+
+    var d3Cart = state.items.find(function(x) { return x.id === 'd3_cart'; });
+    if (d3Cart) {
+      if (forceOverwrite) {
+        d3Cart.time = CONFIRMED_GOLF.d3_cart.time;
+        d3Cart.cat = CONFIRMED_GOLF.d3_cart.cat;
+        d3Cart.title = CONFIRMED_GOLF.d3_cart.title;
+        d3Cart.memo = CONFIRMED_GOLF.d3_cart.memo;
+        d3Cart.cost = CONFIRMED_GOLF.d3_cart.cost;
+        changed = true;
+      }
+    } else {
+      var idx = state.items.findIndex(function(x) { return x.id === 'd3_golf'; });
+      var cartObj = {
+        id: 'd3_cart', day: 'd3', time: CONFIRMED_GOLF.d3_cart.time, cat: '골프',
+        title: CONFIRMED_GOLF.d3_cart.title, memo: CONFIRMED_GOLF.d3_cart.memo, cost: CONFIRMED_GOLF.d3_cart.cost, payer: ''
+      };
+      if (idx >= 0) state.items.splice(idx + 1, 0, cartObj);
+      else state.items.push(cartObj);
+      changed = true;
+    }
+
+    state.meta.golf3DaysV1 = true;
+    return changed;
+  }
+
+  window.applyGolfToSchedule = function() {
+    upgradeConfirmedGolfIfNeeded(true);
+    renderSchedule();
+    persistState(true);
+    showToast('⛳ 3일 골프장 일정과 금액(엘리시안 56만 · 해비치 52만 · 롯데 카트 10만)을 반영했습니다!');
+  };
+
+
+  var CONFIRMED_STAY = {
+    pre: {
+      id: 'pre_2', day: 'pre', time: '사전', cat: '숙박',
+      title: '숙소 · 에어비앤비 2박 (서귀포시 상효로 39 인근)',
+      memo: '에어비앤비 예약 완료 · 12/27~29 · 상세 주소 추후 업데이트 (금액·지출자 입력)'
+    },
+    checkin: {
+      id: 'd1_3',
+      title: '라운딩 종료 & 에어비앤비 숙소 체크인',
+      memo: '서귀포시 상효로 39 인근 (상세 주소 추후 업데이트)'
+    }
+  };
+
+  function upgradeConfirmedStayIfNeeded(forceOverwrite) {
+    if (!state.meta || typeof state.meta !== 'object') state.meta = {};
+    if (!forceOverwrite && state.meta.stayAirbnbV1) return false;
+
+    var changed = false;
+
+    var pre2 = state.items.find(function(x) { return x.id === 'pre_2'; });
+    if (pre2) {
+      var isPlaceholder = String(pre2.title || '').indexOf('숙소 2박 예약') !== -1 ||
+                          String(pre2.memo || '').indexOf('확정 후 업데이트') !== -1 ||
+                          String(pre2.memo || '').indexOf('위치 확정') !== -1;
+      if (forceOverwrite || isPlaceholder) {
+        pre2.cat = '숙박';
+        pre2.title = CONFIRMED_STAY.pre.title;
+        pre2.memo = CONFIRMED_STAY.pre.memo;
+        changed = true;
+      }
+    } else {
+      var idx = state.items.findIndex(function(x) { return x.id === 'pre_1'; });
+      var newPre2 = {
+        id: 'pre_2', day: 'pre', time: '사전', cat: '숙박',
+        title: CONFIRMED_STAY.pre.title, memo: CONFIRMED_STAY.pre.memo, cost: 0, payer: ''
+      };
+      if (idx >= 0) state.items.splice(idx + 1, 0, newPre2);
+      else state.items.unshift(newPre2);
+      changed = true;
+    }
+
+    var d1Checkin = state.items.find(function(x) { return x.id === 'd1_3'; });
+    if (d1Checkin) {
+      var isCheckinPlaceholder = String(d1Checkin.memo || '').indexOf('이동 및 휴식') !== -1 ||
+                                 String(d1Checkin.memo || '').indexOf('동선 확정') !== -1;
+      if (forceOverwrite || isCheckinPlaceholder) {
+        d1Checkin.title = CONFIRMED_STAY.checkin.title;
+        d1Checkin.memo = CONFIRMED_STAY.checkin.memo;
+        changed = true;
+      }
+    }
+
+    state.meta.stayAirbnbV1 = true;
+    return changed;
+  }
+
+  window.applyStayToSchedule = function() {
+    upgradeConfirmedStayIfNeeded(true);
+    renderSchedule();
+    persistState(true);
+    showToast('🏨 에어비앤비 숙소 정보(서귀포시 상효로 39 인근)를 반영했습니다!');
+  };
+
+
+  function upgradeStayFoodsIfNeeded() {
+    if (!state.meta || typeof state.meta !== 'object') state.meta = {};
+    if (!Array.isArray(state.foods)) state.foods = clone(DEFAULT_FOODS);
+
+    var changed = false;
+    var subcatById = {};
+    STAY_FOODS.forEach(function(sf) { subcatById[sf.id] = sf.subcat; });
+
+    var existingIds = {};
+    state.foods.forEach(function(f) {
+      existingIds[f.id] = true;
+      if (f.zone === 'stay' && !f.subcat) {
+        f.subcat = subcatById[f.id] || 'etc';
+        changed = true;
+      }
+    });
+
+    var missing = STAY_FOODS.filter(function(f) { return !existingIds[f.id]; });
+    if (missing.length > 0) {
+      state.foods = clone(missing).concat(state.foods);
+      changed = true;
+    }
+
+    if (changed || !state.meta.stayFoodsV2) {
+      state.meta.stayFoodsV1 = true;
+      state.meta.stayFoodsV2 = true;
+    }
+    return changed;
+  }
+
+  window.openStayFoods = function() {
+    window.switchTab('stay-food');
+    window.setStayFoodFilter('all');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   function loadInitialState() {
     try {
       var embEl = document.getElementById('embedded-state');
@@ -1443,7 +2056,7 @@
       }
     } catch (e) {}
 
-    state = { items: clone(DEFAULT_ITEMS), foods: clone(DEFAULT_FOODS) };
+    state = { items: clone(DEFAULT_ITEMS), foods: clone(DEFAULT_FOODS), meta: { golf3DaysV1: true, stayAirbnbV1: true, stayFoodsV1: true, stayFoodsV2: true } };
   }
 
   function saveLocalOnly() {
@@ -1474,6 +2087,7 @@
     var payload = {
       items: state.items,
       foods: state.foods,
+      meta: state.meta || {},
       updatedAt: ts,
       lastClientId: CLIENT_ID,
       lastEditor: myIdentity
@@ -1505,6 +2119,7 @@
 
     state.items = data.items;
     if (Array.isArray(data.foods)) state.foods = data.foods;
+    if (data.meta && typeof data.meta === 'object') state.meta = data.meta;
     saveLocalOnly();
 
     if (prevIds === nextIds) {
@@ -1561,10 +2176,15 @@
           return null;
         }
         applyRemotePayload(data, false);
-        if (upgradePlaceholderRentalIfNeeded()) {
+        var upgradedRental = upgradePlaceholderRentalIfNeeded();
+        var upgradedGolf = upgradeConfirmedGolfIfNeeded(false);
+        var upgradedStay = upgradeConfirmedStayIfNeeded(false);
+        var upgradedStayFoods = upgradeStayFoodsIfNeeded();
+        if (upgradedRental || upgradedGolf || upgradedStay || upgradedStayFoods) {
           renderSchedule();
+          renderFoods();
           pushToCloud();
-          showToast('🚗 확정된 렌터카 정보(137,820원)를 클라우드 정산표에 자동 반영했습니다!');
+          showToast('🍽️ 숙소 인근 맛집 8곳과 최신 예약 정보를 클라우드에 자동 반영했습니다!');
         } else {
           updateCloudUI('live', '실시간 클라우드 동기화 중', '방: ' + cloudCfg.roomId + ' · 최신화 (' + nowTimeStr() + ')');
         }
@@ -1772,21 +2392,20 @@
   }
 
   window.switchTab = function(tab) {
-    var s1 = document.getElementById('sheet-schedule');
-    var s2 = document.getElementById('sheet-food');
-    var b1 = document.getElementById('tab-btn-schedule');
-    var b2 = document.getElementById('tab-btn-food');
-    if (tab === 'food') {
-      s1.classList.remove('active');
-      s2.classList.add('active');
-      b1.classList.remove('active');
-      b2.classList.add('active');
+    var map = {
+      'schedule':  { sheet: 'sheet-schedule',  btn: 'tab-btn-schedule' },
+      'stay-food': { sheet: 'sheet-stay-food', btn: 'tab-btn-stay-food' },
+      'food':      { sheet: 'sheet-food',      btn: 'tab-btn-food' }
+    };
+    Object.keys(map).forEach(function(k) {
+      var sEl = document.getElementById(map[k].sheet);
+      var bEl = document.getElementById(map[k].btn);
+      var isAct = (k === tab);
+      if (sEl) sEl.classList.toggle('active', isAct);
+      if (bEl) bEl.classList.toggle('active', isAct);
+    });
+    if (tab === 'stay-food' || tab === 'food') {
       renderFoods();
-    } else {
-      s2.classList.remove('active');
-      s1.classList.add('active');
-      b2.classList.remove('active');
-      b1.classList.add('active');
     }
   };
 
@@ -2024,16 +2643,61 @@
     }
   }
 
+  window.setStayFoodFilter = function(sub) {
+    currentStayFoodFilter = sub;
+    document.querySelectorAll('[data-stay-sub]').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-stay-sub') === sub);
+    });
+    renderStayFoods();
+  };
+
   window.setFoodFilter = function(zone) {
     currentFoodFilter = zone;
-    document.querySelectorAll('.filter-btn').forEach(function(b) {
+    document.querySelectorAll('[data-zone]').forEach(function(b) {
       b.classList.toggle('active', b.getAttribute('data-zone') === zone);
     });
-    renderFoods();
+    renderRegionFoods();
+  };
+
+  window.toggleAddStayFoodForm = function() {
+    document.getElementById('add-stay-food-box').classList.toggle('open');
   };
 
   window.toggleAddFoodForm = function() {
     document.getElementById('add-food-box').classList.toggle('open');
+  };
+
+  window.addCustomStayFood = function() {
+    var subcat = document.getElementById('sf-subcat').value || 'etc';
+    var name = document.getElementById('sf-name').value.trim();
+    var loc  = document.getElementById('sf-loc').value.trim() || '서귀포시 상효·토평동 (숙소 인근)';
+    var menu = document.getElementById('sf-menu').value.trim() || '대표 메뉴 미입력';
+    var tip  = document.getElementById('sf-tip').value.trim() || '숙소 인근 추천 맛집';
+
+    if (!name) {
+      alert('식당 이름을 입력해 주세요.');
+      return;
+    }
+
+    state.foods.unshift({
+      id: 'custom_stay_' + Date.now(),
+      zone: 'stay',
+      subcat: subcat,
+      name: name,
+      loc: loc,
+      menu: menu,
+      tip: tip,
+      custom: true
+    });
+
+    document.getElementById('sf-name').value = '';
+    document.getElementById('sf-loc').value = '';
+    document.getElementById('sf-menu').value = '';
+    document.getElementById('sf-tip').value = '';
+    toggleAddStayFoodForm();
+    setStayFoodFilter('all');
+    persistState(true);
+    showToast('🏨 숙소 인근 맛집 "' + name + '"을(를) 추가했습니다.');
   };
 
   window.addCustomFood = function() {
@@ -2098,56 +2762,110 @@
     showToast('✅ ' + (slotMeta ? slotMeta.label : '일정') + '에 "' + food.name + '" 반영 완료!');
   };
 
-  function renderFoods() {
-    var list = currentFoodFilter === 'all'
-      ? state.foods
-      : state.foods.filter(function(f) { return f.zone === currentFoodFilter; });
+  function buildFoodCardHtml(f, badgeText, badgeCls, slotOpts) {
+    var q = encodeURIComponent('제주 ' + f.name);
+    var naverUrl = 'https://map.naver.com/p/search/' + q;
+    var kakaoUrl = 'https://map.kakao.com/?q=' + q;
 
-    var zoneLabel = {
-      airport: { text: '✈️ 제주공항 인근', cls: 'z-airport' },
-      haevichi: { text: '⛳ 해비치 CC (표선)', cls: 'z-haevichi' },
-      lotte: { text: '⛳ 롯데스카이힐 CC (중문)', cls: 'z-lotte' }
-    };
+    return (
+      '<div class="food-card">' +
+        '<div>' +
+          '<div class="food-top">' +
+            '<h3 class="food-name">' + escHtml(f.name) + '</h3>' +
+            '<div style="display:flex;align-items:center;gap:4px;">' +
+              '<span class="' + badgeCls + '">' + badgeText + '</span>' +
+              (f.custom ? '<button type="button" class="del-btn" style="padding:2px 5px;" onclick="deleteCustomFood(\'' + escHtml(f.id) + '\')">✕</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<p class="food-meta">📍 ' + escHtml(f.loc) + '</p>' +
+        '</div>' +
+        '<div class="food-menu"><strong>대표 메뉴:</strong> ' + escHtml(f.menu) + '</div>' +
+        '<p class="food-tip">💡 ' + escHtml(f.tip) + '</p>' +
+        '<div class="food-actions">' +
+          '<div class="map-links">' +
+            '<a class="map-btn map-naver" href="' + naverUrl + '" target="_blank" rel="noopener">N 네이버 지도</a>' +
+            '<a class="map-btn map-kakao" href="' + kakaoUrl + '" target="_blank" rel="noopener">K 카카오맵</a>' +
+          '</div>' +
+          '<div class="apply-row">' +
+            '<select class="sel" id="slot-' + escHtml(f.id) + '">' + slotOpts + '</select>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="applyFoodToSchedule(\'' + escHtml(f.id) + '\')">일정에 반영</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
 
+  function renderStayFoods() {
+    var container = document.getElementById('stay-food-container');
+    if (!container) return;
+
+    var stayList = state.foods.filter(function(f) { return f.zone === 'stay'; });
     var slotOpts = MEAL_SLOTS.map(function(s) {
       return '<option value="' + s.id + '">' + s.label + '</option>';
     }).join('');
 
-    var html = list.map(function(f) {
-      var z = zoneLabel[f.zone] || zoneLabel.airport;
-      var q = encodeURIComponent('제주 ' + f.name);
-      var naverUrl = 'https://map.naver.com/p/search/' + q;
-      var kakaoUrl = 'https://map.kakao.com/?q=' + q;
+    var subGroups = [
+      { key: 'morning', title: '🌅 아침 식사 · 해장국 · 국밥', badge: '아침·해장', cls: 'subcat-badge sc-morning' },
+      { key: 'dinner',  title: '🥩 저녁 회식 · 흑돼지 · 갈비', badge: '저녁 회식', cls: 'subcat-badge sc-dinner' },
+      { key: 'lunch',   title: '🍚 점심 · 도민 한식 · 두루치기', badge: '점심·한식', cls: 'subcat-badge sc-lunch' },
+      { key: 'etc',     title: '🍽️ 기타 · 추가 맛집', badge: '숙소 인근', cls: 'subcat-badge sc-etc' }
+    ];
 
-      return (
-        '<div class="food-card">' +
-          '<div>' +
-            '<div class="food-top">' +
-              '<h3 class="food-name">' + escHtml(f.name) + '</h3>' +
-              '<div style="display:flex;align-items:center;gap:4px;">' +
-                '<span class="zone-badge ' + z.cls + '">' + z.text + '</span>' +
-                (f.custom ? '<button type="button" class="del-btn" style="padding:2px 5px;" onclick="deleteCustomFood(\'' + escHtml(f.id) + '\')">✕</button>' : '') +
-              '</div>' +
-            '</div>' +
-            '<p class="food-meta">📍 ' + escHtml(f.loc) + '</p>' +
-          '</div>' +
-          '<div class="food-menu"><strong>대표 메뉴:</strong> ' + escHtml(f.menu) + '</div>' +
-          '<p class="food-tip">💡 ' + escHtml(f.tip) + '</p>' +
-          '<div class="food-actions">' +
-            '<div class="map-links">' +
-              '<a class="map-btn map-naver" href="' + naverUrl + '" target="_blank" rel="noopener">N 네이버 지도</a>' +
-              '<a class="map-btn map-kakao" href="' + kakaoUrl + '" target="_blank" rel="noopener">K 카카오맵</a>' +
-            '</div>' +
-            '<div class="apply-row">' +
-              '<select class="sel" id="slot-' + escHtml(f.id) + '">' + slotOpts + '</select>' +
-              '<button type="button" class="btn btn-primary btn-sm" onclick="applyFoodToSchedule(\'' + escHtml(f.id) + '\')">일정에 반영</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
+    var sectionsHtml = '';
+    subGroups.forEach(function(g) {
+      if (currentStayFoodFilter !== 'all' && currentStayFoodFilter !== g.key) return;
+      var items = stayList.filter(function(f) { return (f.subcat || 'etc') === g.key; });
+      if (items.length === 0) return;
+
+      sectionsHtml += '<div class="food-cat-section">';
+      sectionsHtml +=   '<div class="food-cat-head stay-head"><span>' + g.title + '</span><span class="food-cat-count">' + items.length + '곳</span></div>';
+      sectionsHtml +=   '<div class="food-grid">' + items.map(function(f) {
+        return buildFoodCardHtml(f, g.badge, g.cls, slotOpts);
+      }).join('') + '</div>';
+      sectionsHtml += '</div>';
+    });
+
+    if (!sectionsHtml) {
+      sectionsHtml = '<div class="card"><div class="card-body" style="color:var(--text-muted);text-align:center;">등록된 숙소 인근 맛집이 없습니다. 상단 버튼으로 직접 추가해 보세요.</div></div>';
+    }
+    container.innerHTML = sectionsHtml;
+  }
+
+  function renderRegionFoods() {
+    var container = document.getElementById('food-grid-container');
+    if (!container) return;
+
+    var regionList = state.foods.filter(function(f) { return f.zone !== 'stay'; });
+    var slotOpts = MEAL_SLOTS.map(function(s) {
+      return '<option value="' + s.id + '">' + s.label + '</option>';
     }).join('');
 
-    document.getElementById('food-grid').innerHTML = html;
+    var zones = [
+      { key: 'airport',  title: '✈️ 제주공항 인근 맛집', badge: '✈️ 제주공항 인근', cls: 'zone-badge z-airport' },
+      { key: 'haevichi', title: '⛳ 해비치 CC 인근 (표선) 맛집', badge: '⛳ 해비치 CC (표선)', cls: 'zone-badge z-haevichi' },
+      { key: 'lotte',    title: '⛳ 롯데스카이힐 CC 인근 (중문) 맛집', badge: '⛳ 롯데스카이힐 CC (중문)', cls: 'zone-badge z-lotte' }
+    ];
+
+    var sectionsHtml = '';
+    zones.forEach(function(z) {
+      if (currentFoodFilter !== 'all' && currentFoodFilter !== z.key) return;
+      var items = regionList.filter(function(f) { return f.zone === z.key; });
+      if (items.length === 0) return;
+
+      sectionsHtml += '<div class="food-cat-section">';
+      sectionsHtml +=   '<div class="food-cat-head"><span>' + z.title + '</span><span class="food-cat-count">' + items.length + '곳</span></div>';
+      sectionsHtml +=   '<div class="food-grid">' + items.map(function(f) {
+        return buildFoodCardHtml(f, z.badge, z.cls, slotOpts);
+      }).join('') + '</div>';
+      sectionsHtml += '</div>';
+    });
+
+    container.innerHTML = sectionsHtml;
+  }
+
+  function renderFoods() {
+    renderStayFoods();
+    renderRegionFoods();
   }
 
   window.copyKakaoSummary = function() {
@@ -2224,7 +2942,7 @@
 
   window.resetAllData = function() {
     if (!confirm('입력한 비용과 수정한 일정을 모두 초기 상태로 되돌릴까요?' + (cloudCfg.databaseURL ? '\n(클라우드 데이터도 함께 초기화됩니다)' : ''))) return;
-    state = { items: clone(DEFAULT_ITEMS), foods: clone(DEFAULT_FOODS) };
+    state = { items: clone(DEFAULT_ITEMS), foods: clone(DEFAULT_FOODS), meta: { golf3DaysV1: true, stayAirbnbV1: true, stayFoodsV1: true, stayFoodsV2: true } };
     renderSchedule();
     renderFoods();
     persistState(true);
@@ -2233,7 +2951,11 @@
 
   loadCloudConfig();
   loadInitialState();
-  if (upgradePlaceholderRentalIfNeeded()) {
+  var bootChanged = upgradePlaceholderRentalIfNeeded();
+  if (upgradeConfirmedGolfIfNeeded(false)) bootChanged = true;
+  if (upgradeConfirmedStayIfNeeded(false)) bootChanged = true;
+  if (upgradeStayFoodsIfNeeded()) bootChanged = true;
+  if (bootChanged) {
     saveLocalOnly();
   }
   renderSchedule();
