@@ -392,6 +392,96 @@
     font-weight: 700;
     font-size: 11px;
   }
+
+  /* Rental Car Card */
+  .rental-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .rental-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #fcfefd;
+  }
+  .rental-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .badge-confirmed {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+  }
+  .rental-kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+    padding: 4px 0;
+  }
+  .rental-kv span { color: var(--text-muted); flex-shrink: 0; }
+  .rental-kv strong { color: var(--text); text-align: right; }
+  .rental-total-row {
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .rental-total-row .price { color: var(--primary); font-size: 17px; }
+  .opt-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .opt-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #eef4f0;
+    color: #2c4036;
+  }
+  .opt-tag.prem {
+    background: var(--blue-light);
+    color: var(--blue);
+  }
+  .rental-footer {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rental-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
   .sync-note {
     margin-top: 12px;
     padding: 9px 12px;
@@ -678,7 +768,7 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media (max-width: 780px) {
-    .flight-grid, .food-grid, .kpi-grid, .form-grid { grid-template-columns: 1fr; }
+    .flight-grid, .rental-grid, .food-grid, .kpi-grid, .form-grid { grid-template-columns: 1fr; }
     .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .quick-stats { width: 100%; justify-content: space-between; border-top: 1px solid #edf2ef; padding-top: 8px; }
     .q-stat { align-items: flex-start; }
@@ -922,6 +1012,65 @@
       </div>
     </div>
 
+    <div class="card" id="rental-card">
+      <div class="card-header">
+        <h2 class="card-title">🚗 렌터카 예약 정보 (예약 확정)</h2>
+        <span class="badge-confirmed">카모아 · 예약 확정</span>
+      </div>
+      <div class="card-body">
+        <div class="rental-grid">
+          <div class="rental-box">
+            <div class="rental-head">
+              <strong>카니발 4세대 F/L 9인승</strong>
+              <span class="code-chip">RB2424495</span>
+            </div>
+            <div class="rental-kv"><span>업체 / 예약처</span><strong>퍼시픽렌터카 본사 (카모아)</strong></div>
+            <div class="rental-kv"><span>차량 스펙</span><strong>24~25년식 · 경유 · 오토 · 9인승</strong></div>
+            <div class="rental-kv"><span>대여 일시</span><strong>12/27(일) 08:00</strong></div>
+            <div class="rental-kv"><span>반납 일시</span><strong>12/29(화) 18:00 (2일 10시간)</strong></div>
+            <div class="rental-kv"><span>취소 규정</span><strong>대여 3일 전까지 무료취소</strong></div>
+            <div class="rental-links">
+              <a class="map-btn map-naver" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%ED%8D%BC%EC%8B%9C%ED%94%BD%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EB%B3%B8%EC%82%AC" target="_blank" rel="noopener">N 퍼시픽렌터카 네이버지도</a>
+              <a class="map-btn map-kakao" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%20%ED%8D%BC%EC%8B%9C%ED%94%BD%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EB%B3%B8%EC%82%AC" target="_blank" rel="noopener">K 카카오맵</a>
+            </div>
+          </div>
+
+          <div class="rental-box">
+            <div class="rental-head">
+              <strong>결제 · 보험 &amp; 차량 옵션</strong>
+              <span style="font-size:12px; color:var(--text-muted);">신용/체크카드 결제</span>
+            </div>
+            <div class="rental-kv"><span>차량 대여 요금</span><strong>87,800원</strong></div>
+            <div class="rental-kv"><span>보험 (완전자차 · 만 26세↑)</span><strong>54,020원</strong></div>
+            <div class="rental-kv"><span>즉시 할인쿠폰</span><strong style="color:var(--danger);">-4,000원</strong></div>
+            <div class="rental-total-row">
+              <span>총 결제 금액 (1인당 34,455원)</span>
+              <span class="price">137,820원</span>
+            </div>
+            <div class="opt-tags">
+              <span class="opt-tag prem">블랙박스</span>
+              <span class="opt-tag prem">통풍시트</span>
+              <span class="opt-tag prem">열선시트</span>
+              <span class="opt-tag">내비게이션</span>
+              <span class="opt-tag">후방카메라</span>
+              <span class="opt-tag">후방센서</span>
+              <span class="opt-tag">하이패스</span>
+              <span class="opt-tag">블루투스</span>
+              <span class="opt-tag">스마트키</span>
+              <span class="opt-tag">핸들열선</span>
+              <span class="opt-tag">전동시트</span>
+              <span class="opt-tag">USB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rental-footer">
+          <span>⛽ 12/29(화) 반납 마감 18:00 · 19:20 출발이므로 17:30경 주유 후 퍼시픽렌터카 본사 반납 권장</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="applyRentalCostToSchedule()">💰 정산표에 렌터카 비용 반영</button>
+        </div>
+      </div>
+    </div>
+
     <div id="days-container"></div>
 
     <div class="card" id="settlement-card">
@@ -1051,9 +1200,9 @@
   ];
 
   var DEFAULT_ITEMS = [
-    { id: 'pre_1', day: 'pre', time: '사전', cat: '이동', title: '렌터카 예약 (4인 + 골프백 4개 SUV/카니발)', memo: '골프백 4개 수납 확인 (카니발/스타리아 권장)', cost: 0, payer: '' },
+    { id: 'pre_1', day: 'pre', time: '08:00', cat: '이동', title: '렌터카 · 카니발 4세대 F/L 9인승 (퍼시픽렌터카)', memo: '카모아 RB2424495 · 12/27 08:00~12/29 18:00 · 완전자차', cost: 137820, payer: '김철웅' },
     { id: 'pre_2', day: 'pre', time: '사전', cat: '숙박', title: '숙소 2박 예약 (12/27~29)', memo: '위치 확정 후 업데이트', cost: 0, payer: '' },
-    { id: 'd1_1', day: 'd1', time: '08:15', cat: '이동', title: '제주공항 합류 및 렌터카 픽업', memo: '김포팀 08:05 도착 / 부산팀 08:15 도착', cost: 0, payer: '' },
+    { id: 'd1_1', day: 'd1', time: '08:15', cat: '이동', title: '제주공항 합류 및 퍼시픽렌터카 픽업', memo: '김포팀 08:05 · 부산팀 08:15 도착 → 셔틀로 카니발 인수 (예약 RB2424495)', cost: 0, payer: '' },
     { id: 'meal_d1_b', day: 'd1', time: '08:40', cat: '식사', title: '27일 조식 (업데이트 예정)', memo: '공항 인근 해장국·국수 추천 (맛집 탭에서 바로 반영 가능)', cost: 0, payer: '' },
     { id: 'd1_2', day: 'd1', time: '10:30', cat: '일정', title: '제주 여행 코스 (오전)', memo: '28·29일 우천 예보 시 27일 골프로 변경', cost: 0, payer: '' },
     { id: 'meal_d1_l', day: 'd1', time: '12:30', cat: '식사', title: '27일 중식 (업데이트 예정)', memo: '맛집 탭에서 선택 후 일정 반영', cost: 0, payer: '' },
@@ -1066,7 +1215,7 @@
     { id: 'meal_d3_b', day: 'd3', time: '06:40', cat: '식사', title: '29일 조식 (업데이트 예정)', memo: '이른 티오프 · 클럽하우스 또는 중문 아침식사', cost: 0, payer: '' },
     { id: 'd3_golf', day: 'd3', time: '08:15', cat: '골프', title: '제주 롯데스카이힐 CC 라운딩 (08:15 티오프)', memo: '그린피 + 카트비 + 캐디피 입력 (07:35 도착 권장)', cost: 0, payer: '' },
     { id: 'meal_d3_l', day: 'd3', time: '13:30', cat: '식사', title: '29일 중식 (업데이트 예정)', memo: '라운딩 종료 후 중문·안덕권 맛집', cost: 0, payer: '' },
-    { id: 'd3_free', day: 'd3', time: '15:00', cat: '일정', title: '기념품 쇼핑 / 카페 & 공항 이동', memo: '주유 후 17:30경 렌터카 반납 권장', cost: 0, payer: '' },
+    { id: 'd3_free', day: 'd3', time: '15:00', cat: '일정', title: '기념품 쇼핑 / 카페 & 렌터카 반납', memo: '주유 후 17:30~18:00 퍼시픽렌터카 본사 반납 (18:00 마감)', cost: 0, payer: '' },
     { id: 'meal_d3_d', day: 'd3', time: '17:40', cat: '식사', title: '29일 석식 (업데이트 예정)', memo: '공항 인근 이른 저녁 또는 공항 내 식사', cost: 0, payer: '' },
     { id: 'd3_fly', day: 'd3', time: '19:20', cat: '이동', title: '제주공항 출발 (김포팀 BX8424 / 부산팀 진에어)', memo: '양 팀 19:20 동시 출발 · 수하물(골프백) 미리 위탁', cost: 0, payer: '' }
   ];
@@ -1219,6 +1368,56 @@
     document.getElementById('cfg-room-id').value = cloudCfg.roomId;
   }
 
+
+  var CONFIRMED_RENTAL = {
+    time: '08:00',
+    cat: '이동',
+    title: '렌터카 · 카니발 4세대 F/L 9인승 (퍼시픽렌터카)',
+    memo: '카모아 RB2424495 · 12/27 08:00~12/29 18:00 · 완전자차',
+    cost: 137820,
+    payer: '김철웅'
+  };
+
+  function upgradePlaceholderRentalIfNeeded() {
+    var pre1 = state.items.find(function(x) { return x.id === 'pre_1'; });
+    if (pre1 && (!Number(pre1.cost) || Number(pre1.cost) === 0) && !pre1.payer && String(pre1.title || '').indexOf('렌터카') !== -1) {
+      pre1.time = CONFIRMED_RENTAL.time;
+      pre1.cat = CONFIRMED_RENTAL.cat;
+      pre1.title = CONFIRMED_RENTAL.title;
+      pre1.memo = CONFIRMED_RENTAL.memo;
+      pre1.cost = CONFIRMED_RENTAL.cost;
+      pre1.payer = CONFIRMED_RENTAL.payer;
+      return true;
+    }
+    return false;
+  }
+
+  window.applyRentalCostToSchedule = function() {
+    var pre1 = state.items.find(function(x) { return x.id === 'pre_1'; });
+    if (pre1) {
+      pre1.time = CONFIRMED_RENTAL.time;
+      pre1.cat = CONFIRMED_RENTAL.cat;
+      pre1.title = CONFIRMED_RENTAL.title;
+      pre1.memo = CONFIRMED_RENTAL.memo;
+      pre1.cost = CONFIRMED_RENTAL.cost;
+      pre1.payer = CONFIRMED_RENTAL.payer;
+    } else {
+      state.items.unshift({
+        id: 'pre_1',
+        day: 'pre',
+        time: CONFIRMED_RENTAL.time,
+        cat: CONFIRMED_RENTAL.cat,
+        title: CONFIRMED_RENTAL.title,
+        memo: CONFIRMED_RENTAL.memo,
+        cost: CONFIRMED_RENTAL.cost,
+        payer: CONFIRMED_RENTAL.payer
+      });
+    }
+    renderSchedule();
+    persistState(true);
+    showToast('🚗 렌터카 확정 금액(137,820원 · 김철웅)을 정산표에 반영했습니다!');
+  };
+
   function loadInitialState() {
     try {
       var embEl = document.getElementById('embedded-state');
@@ -1362,7 +1561,13 @@
           return null;
         }
         applyRemotePayload(data, false);
-        updateCloudUI('live', '실시간 클라우드 동기화 중', '방: ' + cloudCfg.roomId + ' · 최신화 (' + nowTimeStr() + ')');
+        if (upgradePlaceholderRentalIfNeeded()) {
+          renderSchedule();
+          pushToCloud();
+          showToast('🚗 확정된 렌터카 정보(137,820원)를 클라우드 정산표에 자동 반영했습니다!');
+        } else {
+          updateCloudUI('live', '실시간 클라우드 동기화 중', '방: ' + cloudCfg.roomId + ' · 최신화 (' + nowTimeStr() + ')');
+        }
         if (manual) showToast('🔄 클라우드 최신 데이터로 동기화 완료!');
         return data;
       })
@@ -2028,6 +2233,9 @@
 
   loadCloudConfig();
   loadInitialState();
+  if (upgradePlaceholderRentalIfNeeded()) {
+    saveLocalOnly();
+  }
   renderSchedule();
   renderFoods();
   if (cloudCfg.databaseURL) {
