@@ -1,0 +1,2041 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>2026 제주 골프 &amp; 여행 일정표 · 실시간 4인 정산서</title>
+<style>
+  :root {
+    --bg: #f3f6f4;
+    --surface: #ffffff;
+    --surface-soft: #f8faf9;
+    --primary: #0f5132;
+    --primary-mid: #198754;
+    --primary-light: #e7f4ed;
+    --accent: #e67e22;
+    --accent-light: #fff3e6;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --text: #18221d;
+    --text-muted: #5a6b62;
+    --border: #dce5df;
+    --shadow: 0 2px 10px rgba(15, 45, 30, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0b3d26 0%, #146c43 60%, #1e8757 100%);
+    color: #fff;
+    padding: 24px 16px 20px;
+  }
+  .hero-inner { max-width: 1040px; margin: 0 auto; }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+  }
+  .hero-sub { margin: 0; font-size: 14px; color: rgba(255,255,255,0.88); }
+  .member-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff;
+  }
+  .pill-tag {
+    background: rgba(255,255,255,0.24);
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .sticky-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: var(--primary-light); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .quick-stats {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .q-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.25;
+  }
+  .q-stat small { color: var(--text-muted); font-size: 11px; }
+  .q-stat strong { font-size: 15px; color: var(--primary); }
+  .q-stat.accent strong { color: var(--accent); }
+
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 16px 64px;
+  }
+  .sheet { display: none; }
+  .sheet.active { display: block; }
+
+  .cloud-bar {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .cloud-bar.connected {
+    background: #f2fbf6;
+    border-color: #a9dec0;
+  }
+  .cloud-bar.error {
+    background: var(--danger-light);
+    border-color: #fecaca;
+  }
+  .cloud-status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex-shrink: 0;
+  }
+  .status-dot.live {
+    background: #16a34a;
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+    animation: pulse-dot 2s infinite;
+  }
+  .status-dot.syncing { background: #f59e0b; }
+  .status-dot.err { background: #dc2626; }
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+    70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
+  .cloud-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .identity-sel {
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    background: #fff;
+  }
+
+  .cloud-panel {
+    display: none;
+    background: #fff;
+    border: 1px solid #9fd4b6;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .cloud-panel.open { display: block; }
+  .cloud-panel h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--primary); }
+  .cloud-help {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .cloud-help code {
+    background: #e6efe9;
+    color: #0f5132;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  .btn:hover { background: var(--surface-soft); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: #0c4128; }
+  .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-blue:hover { background: #1e40af; }
+  .btn-kakao { background: #fee500; color: #191919; border-color: #f0d800; }
+  .btn-kakao:hover { background: #f6dc00; }
+  .btn-danger { color: var(--danger); border-color: #fecaca; background: var(--danger-light); }
+  .btn-danger:hover { background: #fee2e2; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 18px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-body { padding: 16px 18px; }
+
+  .notice {
+    background: var(--accent-light);
+    border: 1px solid #f5cfa0;
+    color: #8a4b08;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .flight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .flight-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #fcfefd;
+  }
+  .flight-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .team-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .team-gmp { background: var(--blue-light); color: var(--blue); }
+  .team-pus { background: var(--primary-light); color: var(--primary); }
+  .flight-leg {
+    background: #fff;
+    border: 1px solid #e6ece8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .flight-leg:last-child { margin-bottom: 0; }
+  .leg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .leg-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .leg-time { font-size: 16px; font-weight: 800; color: var(--text); }
+  .leg-arrow { color: var(--primary-mid); font-size: 12px; font-weight: 700; }
+  .leg-meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .code-chip {
+    background: #eef2f0;
+    color: #24332b;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .sync-note {
+    margin-top: 12px;
+    padding: 9px 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .day-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .day-subtotal {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table.itinerary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.itinerary-table th {
+    text-align: left;
+    padding: 10px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: #f6f9f7;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.itinerary-table td {
+    padding: 8px 8px;
+    border-bottom: 1px solid #edf2ef;
+    vertical-align: middle;
+  }
+  table.itinerary-table tr:last-child td { border-bottom: none; }
+  table.itinerary-table tr.row-golf { background: #f3fbf6; }
+  table.itinerary-table tr.row-meal { background: #fffdf9; }
+
+  .inp, .sel, .txt {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #d5e0d9;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+  }
+  .inp:focus, .sel:focus, .txt:focus {
+    outline: none;
+    border-color: var(--primary-mid);
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+  }
+  .inp-time { width: 78px; text-align: center; font-weight: 600; }
+  .inp-cost { width: 112px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sel-cat { width: 82px; font-weight: 600; }
+  .sel-payer { width: 96px; font-weight: 600; }
+  .del-btn {
+    border: none;
+    background: transparent;
+    color: #9aa8a0;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 7px;
+    border-radius: 6px;
+  }
+  .del-btn:hover { background: var(--danger-light); color: var(--danger); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .kpi-box.highlight {
+    background: var(--primary-light);
+    border-color: #b7dfc8;
+  }
+  .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+  .kpi-value { font-size: 21px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+  .kpi-box.highlight .kpi-value { color: var(--primary); }
+
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .member-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    background: #fff;
+  }
+  .m-name { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  .m-team { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .m-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+  .bal-plus { color: var(--primary-mid); font-weight: 800; }
+  .bal-minus { color: var(--danger); font-weight: 800; }
+  .bal-zero { color: var(--text-muted); font-weight: 700; }
+
+  .transfer-list { display: flex; flex-direction: column; gap: 8px; }
+  .transfer-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #f8fbf9;
+    border: 1px solid #d5e8dc;
+    font-size: 14px;
+  }
+  .transfer-amount {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .warn-unassigned {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--danger-light);
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .food-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .food-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .food-name { margin: 0; font-size: 16px; font-weight: 800; }
+  .zone-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .z-airport { background: #e0f2fe; color: #0369a1; }
+  .z-haevichi { background: #dcfce7; color: #166534; }
+  .z-lotte { background: #fef3c7; color: #92400e; }
+  .food-meta { font-size: 12.5px; color: var(--text-muted); margin: 4px 0 0; }
+  .food-menu {
+    background: var(--surface-soft);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .food-menu strong { color: var(--primary); }
+  .food-tip { font-size: 12.5px; color: #46574e; margin: 0; }
+  .food-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+  }
+  .map-links { display: flex; gap: 6px; width: 100%; margin-bottom: 4px; }
+  .map-btn {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .map-naver { background: #e8f8ee; color: #039347; border: 1px solid #bce8ce; }
+  .map-kakao { background: #fff9db; color: #7c5c00; border: 1px solid #f5e28c; }
+  .apply-row { display: flex; gap: 6px; width: 100%; }
+  .apply-row .sel { flex: 1; font-size: 12px; padding: 6px 8px; }
+
+  .add-food-box {
+    display: none;
+    background: #fff;
+    border: 1px solid #b7dfc8;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .add-food-box.open { display: block; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .form-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: #18221d;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    z-index: 200;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 780px) {
+    .flight-grid, .food-grid, .kpi-grid, .form-grid { grid-template-columns: 1fr; }
+    .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quick-stats { width: 100%; justify-content: space-between; border-top: 1px solid #edf2ef; padding-top: 8px; }
+    .q-stat { align-items: flex-start; }
+
+    table.itinerary-table thead { display: none; }
+    table.itinerary-table, table.itinerary-table tbody, table.itinerary-table tr, table.itinerary-table td {
+      display: block;
+      width: 100%;
+    }
+    table.itinerary-table tr {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    table.itinerary-table td { border: none; padding: 4px 0; }
+    table.itinerary-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .inp-time, .inp-cost, .sel-cat, .sel-payer { width: 100%; text-align: left; }
+    .inp-cost { text-align: right; }
+    .mobile-del-cell { text-align: right; }
+    .mobile-del-cell::before { display: none !important; }
+  }
+
+  @media print {
+    .sticky-bar, .cloud-bar, .cloud-panel, .toolbar, .del-btn, .add-row-btn, .filter-bar, .food-actions, .add-food-box, .toast { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .sheet { display: block !important; page-break-after: always; }
+    .inp, .sel { border: none; padding: 2px 0; background: transparent; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <span class="hero-badge">2026.12.27(일) ~ 12.29(화) · 2박 3일 · 실시간 클라우드 공유</span>
+        <h1>⛳ 제주 골프 &amp; 여행 일정표 · 4인 정산서</h1>
+        <p class="hero-sub">해비치 CC (12/28 11:46) · 롯데스카이힐 CC (12/29 08:15) · 실시간 N빵 자동 정산 &amp; 권역별 맛집</p>
+      </div>
+    </div>
+    <div class="member-pills">
+      <span class="pill"><span class="pill-tag">김포 출발</span> 이정철 · 김철웅</span>
+      <span class="pill"><span class="pill-tag">부산 출발</span> 김태훈 · 임종현</span>
+      <span class="pill"><span class="pill-tag">정산 기준</span> 총 4인 균등 분할 (÷4)</span>
+    </div>
+  </div>
+</header>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-btn-schedule" onclick="switchTab('schedule')">📅 일정 &amp; 4인 정산</button>
+      <button type="button" class="tab-btn" id="tab-btn-food" onclick="switchTab('food')">🍽️ 권역별 맛집 가이드</button>
+    </div>
+    <div class="quick-stats">
+      <div class="q-stat">
+        <small>총 공동 지출</small>
+        <strong id="top-total">0원</strong>
+      </div>
+      <div class="q-stat accent">
+        <small>1인당 부담액 (÷4)</small>
+        <strong id="top-per-person">0원</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+
+  <div class="cloud-bar" id="cloud-bar">
+    <div class="cloud-status-wrap">
+      <span class="status-dot" id="cloud-dot"></span>
+      <div>
+        <strong id="cloud-status-title">Firebase 연결 준비 중...</strong>
+        <span id="cloud-status-sub" style="color:var(--text-muted); font-size:12px; margin-left:6px;">방: jeju261227</span>
+      </div>
+    </div>
+    <div class="cloud-controls">
+      <select class="identity-sel" id="my-identity" title="내 이름 선택 (수정 알림 표시용)" onchange="setMyIdentity(this.value)">
+        <option value="익명">👤 내 이름 선택</option>
+        <option value="김철웅">👤 김철웅</option>
+        <option value="이정철">👤 이정철</option>
+        <option value="김태훈">👤 김태훈</option>
+        <option value="임종현">👤 임종현</option>
+      </select>
+      <button type="button" class="btn btn-sm" id="btn-manual-sync" style="display:none;" onclick="pullFromCloud(true)">🔄 동기화</button>
+      <button type="button" class="btn btn-sm btn-blue" id="btn-copy-link" style="display:none;" onclick="copyShareUrl()">🔗 공유 링크 복사</button>
+      <button type="button" class="btn btn-sm" onclick="toggleCloudPanel()">☁️ Firebase 설정</button>
+    </div>
+  </div>
+
+  <div class="cloud-panel" id="cloud-panel">
+    <h3>☁️ Firebase 실시간 동기화 연결</h3>
+    <div class="cloud-help">
+      현재 <code>jeju-2026-2fa4a</code> 데이터베이스와 <code>jeju261227</code> 방이 기본 연결되어 있습니다.<br>
+      이 <code>index.html</code> 파일을 <strong>GitHub Pages</strong> 또는 <strong>Netlify Drop</strong>에 올리면 생성되는 <code>https://...</code> 링크를 친구들에게 공유할 수 있습니다.
+    </div>
+    <div class="form-grid">
+      <div class="form-field" style="grid-column: 1 / -1;">
+        <label>Firebase Realtime Database URL</label>
+        <textarea class="txt" id="cfg-db-url" rows="2"></textarea>
+      </div>
+      <div class="form-field">
+        <label>여행 방 코드 (영문/숫자, 4명이 동일하게 사용)</label>
+        <input type="text" class="inp" id="cfg-room-id" placeholder="jeju261227">
+      </div>
+      <div class="form-field">
+        <label>연결 시 초기 데이터 처리</label>
+        <select class="sel" id="cfg-init-mode">
+          <option value="smart">자동 (클라우드에 데이터 있으면 불러오기, 비어있으면 내 데이터 업로드)</option>
+          <option value="push">내 현재 일정을 클라우드에 덮어쓰기</option>
+          <option value="pull">클라우드 데이터로 내 화면 덮어쓰기</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+      <button type="button" class="btn btn-danger btn-sm" onclick="disconnectCloud()">연결 해제 (로컬 모드)</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-sm" onclick="toggleCloudPanel()">닫기</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveAndConnectCloud()">☁️ 연결 및 실시간 동기화 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="sheet-schedule" class="sheet active">
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-kakao" onclick="copyKakaoSummary()">💬 카톡 정산 내역 복사</button>
+      <button type="button" class="btn btn-primary" onclick="exportHtmlFile()">💾 현재 내용+클라우드 설정 HTML 저장</button>
+      <button type="button" class="btn" onclick="window.print()">🖨️ 인쇄 / PDF</button>
+      <button type="button" class="btn btn-danger" onclick="resetAllData()">↺ 초기값 복원</button>
+    </div>
+
+    <div class="notice">
+      <span>☔</span>
+      <div>
+        <strong>우천 플랜 안내:</strong> 27일(일)은 기본 제주 여행 일정이나, <strong>28일(월) 또는 29일(화) 우천 예보 시 27일(일) 골프로 일정 변경</strong> 예정입니다.
+        비용을 입력하고 지출자를 선택하면 하단 <strong>4인 자동 정산</strong>에 실시간 반영되며 4명 모두의 화면에 즉시 동기화됩니다.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">✈️ 항공편 정보 (김포팀 · 부산팀)</h2>
+        <span style="font-size:12px; color:var(--text-muted);">* 개별 항공권 참고 정보 (공동 정산 필요 시 하단 표에 입력)</span>
+      </div>
+      <div class="card-body">
+        <div class="flight-grid">
+          <div class="flight-box">
+            <div class="flight-head">
+              <strong>김포 출발팀 (이정철 · 김철웅)</strong>
+              <span class="team-badge team-gmp">GMP ↔ CJU</span>
+            </div>
+            <div class="flight-leg">
+              <div class="leg-top">
+                <span>가는편 · 12월 27일 (일)</span>
+                <span>트리니티항공 TW703 (할인석/I)</span>
+              </div>
+              <div class="leg-route">
+                <span><span class="leg-time">06:50</span> 김포(GMP)</span>
+                <span class="leg-arrow">── 1h 15m ──▶</span>
+                <span><span class="leg-time">08:05</span> 제주(CJU)</span>
+              </div>
+              <div class="leg-meta">
+                <span>예약번호: <span class="code-chip">S6G98T</span></span>
+                <span>예약자: 김철웅</span>
+                <span>요금 참고: <strong>68,000원</strong></span>
+              </div>
+            </div>
+            <div class="flight-leg">
+              <div class="leg-top">
+                <span>오는편 · 12월 29일 (화)</span>
+                <span>에어부산 BX8424 (할인석/I)</span>
+              </div>
+              <div class="leg-route">
+                <span><span class="leg-time">19:20</span> 제주(CJU)</span>
+                <span class="leg-arrow">── 1h 20m ──▶</span>
+                <span><span class="leg-time">20:40</span> 김포(GMP)</span>
+              </div>
+              <div class="leg-meta">
+                <span>예약번호: <span class="code-chip">KMIDM2</span></span>
+                <span>예약자: 김철웅</span>
+                <span>요금 참고: <strong>90,400원</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flight-box">
+            <div class="flight-head">
+              <strong>부산 출발팀 (김태훈 · 임종현)</strong>
+              <span class="team-badge team-pus">PUS ↔ CJU</span>
+            </div>
+            <div class="flight-leg">
+              <div class="leg-top">
+                <span>가는편 · 12월 27일 (일)</span>
+                <span>진에어 Jin Air (Economy)</span>
+              </div>
+              <div class="leg-route">
+                <span><span class="leg-time">07:15</span> 김해(PUS)</span>
+                <span class="leg-arrow">── 1h 00m ──▶</span>
+                <span><span class="leg-time">08:15</span> 제주(CJU)</span>
+              </div>
+              <div class="leg-meta">
+                <span>예약번호: <span class="code-chip">1804912285</span></span>
+                <span>김해 국제공항 출발</span>
+              </div>
+            </div>
+            <div class="flight-leg">
+              <div class="leg-top">
+                <span>오는편 · 12월 29일 (화)</span>
+                <span>진에어 Jin Air (Economy)</span>
+              </div>
+              <div class="leg-route">
+                <span><span class="leg-time">19:20</span> 제주(CJU)</span>
+                <span class="leg-arrow">── 1h 00m ──▶</span>
+                <span><span class="leg-time">20:20</span> 김해(PUS)</span>
+              </div>
+              <div class="leg-meta">
+                <span>예약번호: <span class="code-chip">1804912286</span></span>
+                <span>김해 국제공항 도착</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sync-note">
+          🤝 합류 포인트: 12/27(일) 김포팀 08:05 · 부산팀 08:15 도착 (10분 차이로 제주공항 즉시 합류!) &nbsp;|&nbsp;
+          ✈️ 복귀: 12/29(화) 양 팀 모두 19:20 동시 출발 (17:30경 렌터카 반납 권장)
+        </div>
+      </div>
+    </div>
+
+    <div id="days-container"></div>
+
+    <div class="card" id="settlement-card">
+      <div class="card-header">
+        <h2 class="card-title">💰 4인 실시간 경비 정산 (N빵 자동 계산)</h2>
+        <span style="font-size:12px; color:var(--text-muted);">김철웅 · 이정철 · 김태훈 · 임종현</span>
+      </div>
+      <div class="card-body">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">총 공동 사용 경비</div>
+            <div class="kpi-value" id="sum-total">0원</div>
+          </div>
+          <div class="kpi-box highlight">
+            <div class="kpi-label">1인당 부담 금액 (÷ 4명)</div>
+            <div class="kpi-value" id="sum-per-person">0원</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">지출자 미지정 금액</div>
+            <div class="kpi-value" id="sum-unassigned" style="color:var(--text-muted);">0원</div>
+          </div>
+        </div>
+
+        <div class="member-grid" id="member-summary-grid"></div>
+
+        <h3 style="margin: 14px 0 10px; font-size: 14.5px; font-weight: 800;">💸 최소 이체 정산 안내 (누가 → 누구에게)</h3>
+        <div class="transfer-list" id="transfer-list"></div>
+        <div id="unassigned-warning"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="sheet-food" class="sheet">
+
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <button type="button" class="filter-btn active" data-zone="all" onclick="setFoodFilter('all')">전체 (18+)</button>
+        <button type="button" class="filter-btn" data-zone="airport" onclick="setFoodFilter('airport')">✈️ 제주공항 인근</button>
+        <button type="button" class="filter-btn" data-zone="haevichi" onclick="setFoodFilter('haevichi')">⛳ 해비치 CC 인근 (표선)</button>
+        <button type="button" class="filter-btn" data-zone="lotte" onclick="setFoodFilter('lotte')">⛳ 롯데스카이힐 CC 인근 (중문)</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" onclick="toggleAddFoodForm()">+ 나만의 맛집 추가</button>
+    </div>
+
+    <div class="add-food-box" id="add-food-box">
+      <h3 style="margin:0 0 12px; font-size:15px;">🍽️ 추천 맛집 직접 추가</h3>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>권역 선택</label>
+          <select class="sel" id="nf-zone">
+            <option value="airport">제주공항 인근</option>
+            <option value="haevichi">해비치 CC 인근 (표선)</option>
+            <option value="lotte">롯데스카이힐 CC 인근 (중문)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>식당 이름 *</label>
+          <input type="text" class="inp" id="nf-name" placeholder="예: 산방식당">
+        </div>
+        <div class="form-field">
+          <label>위치 / 소요 시간</label>
+          <input type="text" class="inp" id="nf-loc" placeholder="예: 서귀포시 안덕면 · 골프장 10분">
+        </div>
+        <div class="form-field">
+          <label>대표 메뉴</label>
+          <input type="text" class="inp" id="nf-menu" placeholder="예: 밀면, 수육">
+        </div>
+        <div class="form-field" style="grid-column: 1 / -1;">
+          <label>추천 포인트 / 영업시간 메모</label>
+          <input type="text" class="inp" id="nf-tip" placeholder="예: 브레이크타임 없음, 주차 넓음">
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" onclick="toggleAddFoodForm()">취소</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="addCustomFood()">저장하기</button>
+      </div>
+    </div>
+
+    <div class="food-grid" id="food-grid"></div>
+
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="embedded-state">null</script>
+<script type="application/json" id="embedded-cloud">{"databaseURL":"https://jeju-2026-2fa4a-default-rtdb.asia-southeast1.firebasedatabase.app","roomId":"jeju261227"}</script>
+
+<script>
+(function() {
+  'use strict';
+
+  var HARDCODED_DB_URL = "https://jeju-2026-2fa4a-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var HARDCODED_ROOM_ID = "jeju261227";
+
+  var STORAGE_KEY = 'jeju_golf_trip_2026_v4';
+  var CLOUD_STORAGE_KEY = 'jeju_golf_trip_2026_cloud_cfg';
+  var IDENTITY_KEY = 'jeju_golf_trip_2026_identity';
+  var CLIENT_ID = 'cli_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+
+  var MEMBERS = [
+    { name: '김철웅', team: '김포 출발' },
+    { name: '이정철', team: '김포 출발' },
+    { name: '김태훈', team: '부산 출발' },
+    { name: '임종현', team: '부산 출발' }
+  ];
+
+  var DAY_SECTIONS = [
+    { key: 'pre', title: '📌 사전 예약 및 공동 준비 비용', subtitle: '숙박 · 렌터카 · 골프장 예약금 등' },
+    { key: 'd1',  title: '🗓️ Day 1 · 12월 27일 (일)', subtitle: '제주 합류 & 자유 여행 (28·29일 우천 시 골프 대체)' },
+    { key: 'd2',  title: '⛳ Day 2 · 12월 28일 (월)', subtitle: '제주해비치 CC (11:46 티오프)' },
+    { key: 'd3',  title: '⛳ Day 3 · 12월 29일 (화)', subtitle: '제주 롯데스카이힐 CC (08:15 티오프) & 귀가' }
+  ];
+
+  var MEAL_SLOTS = [
+    { id: 'meal_d1_b', label: '27일(일) 조식' },
+    { id: 'meal_d1_l', label: '27일(일) 중식' },
+    { id: 'meal_d1_d', label: '27일(일) 석식' },
+    { id: 'meal_d2_b', label: '28일(월) 조식' },
+    { id: 'meal_d2_l', label: '28일(월) 중식' },
+    { id: 'meal_d2_d', label: '28일(월) 석식' },
+    { id: 'meal_d3_b', label: '29일(화) 조식' },
+    { id: 'meal_d3_l', label: '29일(화) 중식' },
+    { id: 'meal_d3_d', label: '29일(화) 석식' }
+  ];
+
+  var DEFAULT_ITEMS = [
+    { id: 'pre_1', day: 'pre', time: '사전', cat: '이동', title: '렌터카 예약 (4인 + 골프백 4개 SUV/카니발)', memo: '골프백 4개 수납 확인 (카니발/스타리아 권장)', cost: 0, payer: '' },
+    { id: 'pre_2', day: 'pre', time: '사전', cat: '숙박', title: '숙소 2박 예약 (12/27~29)', memo: '위치 확정 후 업데이트', cost: 0, payer: '' },
+    { id: 'd1_1', day: 'd1', time: '08:15', cat: '이동', title: '제주공항 합류 및 렌터카 픽업', memo: '김포팀 08:05 도착 / 부산팀 08:15 도착', cost: 0, payer: '' },
+    { id: 'meal_d1_b', day: 'd1', time: '08:40', cat: '식사', title: '27일 조식 (업데이트 예정)', memo: '공항 인근 해장국·국수 추천 (맛집 탭에서 바로 반영 가능)', cost: 0, payer: '' },
+    { id: 'd1_2', day: 'd1', time: '10:30', cat: '일정', title: '제주 여행 코스 (오전)', memo: '28·29일 우천 예보 시 27일 골프로 변경', cost: 0, payer: '' },
+    { id: 'meal_d1_l', day: 'd1', time: '12:30', cat: '식사', title: '27일 중식 (업데이트 예정)', memo: '맛집 탭에서 선택 후 일정 반영', cost: 0, payer: '' },
+    { id: 'd1_3', day: 'd1', time: '14:30', cat: '일정', title: '제주 여행 / 카페 & 숙소 체크인', memo: '동선 확정 후 업데이트', cost: 0, payer: '' },
+    { id: 'meal_d1_d', day: 'd1', time: '18:30', cat: '식사', title: '27일 석식 (업데이트 예정)', memo: '흑돼지 또는 회 추천', cost: 0, payer: '' },
+    { id: 'meal_d2_b', day: 'd2', time: '09:00', cat: '식사', title: '28일 조식 (업데이트 예정)', memo: '표선/해비치 CC 이동 동선 고려', cost: 0, payer: '' },
+    { id: 'd2_golf', day: 'd2', time: '11:46', cat: '골프', title: '제주해비치 CC 라운딩 (11:46 티오프)', memo: '그린피 + 카트비 + 캐디피 입력 (최소 40분 전 도착)', cost: 0, payer: '' },
+    { id: 'meal_d2_l', day: 'd2', time: '14:00', cat: '식사', title: '28일 중식 / 그늘집 (업데이트 예정)', memo: '11:46 티오프 기준 스타트 전 식사 또는 그늘집', cost: 0, payer: '' },
+    { id: 'meal_d2_d', day: 'd2', time: '18:30', cat: '식사', title: '28일 석식 (업데이트 예정)', memo: '표선 또는 중문 이동 후 저녁 식사', cost: 0, payer: '' },
+    { id: 'meal_d3_b', day: 'd3', time: '06:40', cat: '식사', title: '29일 조식 (업데이트 예정)', memo: '이른 티오프 · 클럽하우스 또는 중문 아침식사', cost: 0, payer: '' },
+    { id: 'd3_golf', day: 'd3', time: '08:15', cat: '골프', title: '제주 롯데스카이힐 CC 라운딩 (08:15 티오프)', memo: '그린피 + 카트비 + 캐디피 입력 (07:35 도착 권장)', cost: 0, payer: '' },
+    { id: 'meal_d3_l', day: 'd3', time: '13:30', cat: '식사', title: '29일 중식 (업데이트 예정)', memo: '라운딩 종료 후 중문·안덕권 맛집', cost: 0, payer: '' },
+    { id: 'd3_free', day: 'd3', time: '15:00', cat: '일정', title: '기념품 쇼핑 / 카페 & 공항 이동', memo: '주유 후 17:30경 렌터카 반납 권장', cost: 0, payer: '' },
+    { id: 'meal_d3_d', day: 'd3', time: '17:40', cat: '식사', title: '29일 석식 (업데이트 예정)', memo: '공항 인근 이른 저녁 또는 공항 내 식사', cost: 0, payer: '' },
+    { id: 'd3_fly', day: 'd3', time: '19:20', cat: '이동', title: '제주공항 출발 (김포팀 BX8424 / 부산팀 진에어)', memo: '양 팀 19:20 동시 출발 · 수하물(골프백) 미리 위탁', cost: 0, payer: '' }
+  ];
+
+  var DEFAULT_FOODS = [
+    { id: 'f1', zone: 'airport', name: '우진해장국', loc: '제주시 삼도2동 · 공항 10분', menu: '고사리육개장, 몸국, 녹두빈대떡', tip: '06:00~22:00 / 제주 대표 아침 해장국. 웨이팅 있으나 회전 빠름.' },
+    { id: 'f2', zone: 'airport', name: '은희네해장국 (본점)', loc: '제주시 이도이동 · 공항 15분', menu: '소고기선지해장국, 내장탕', tip: '06:00~15:00 / 얼큰하고 깔끔한 국물. 27일 조식으로 추천.' },
+    { id: 'f3', zone: 'airport', name: '자매국수 (이호점)', loc: '제주시 항골남길 · 공항 10분', menu: '고기국수, 비빔국수, 돔베고기', tip: '주차장 넓고 쾌적. 캐치테이블 사전 예약 가능.' },
+    { id: 'f4', zone: 'airport', name: '숙성도 (노형본관)', loc: '제주시 노형동 · 공항 12분', menu: '교차숙성 뼈등심, 뼈목살, 갈치속젓 볶음밥', tip: '제주 대표 숙성 흑돼지. 원격 줄서기(테이블링) 필수 추천.' },
+    { id: 'f5', zone: 'airport', name: '도두해녀의집', loc: '제주시 도두일동 · 공항 10분', menu: '전복죽, 특물회, 성게보말국', tip: '바다 전망 · 27일 조식이나 29일 공항 가기 전 가벼운 식사로 좋음.' },
+    { id: 'f6', zone: 'airport', name: '올래국수', loc: '제주시 연동 · 공항 10분', menu: '고기국수 (단일 메뉴)', tip: '진한 사골 육수 노포. ※ 일요일 휴무 참고 (29일 귀가 전 추천).' },
+    { id: 'f7', zone: 'haevichi', name: '가시식당', loc: '표선면 가시리 · 해비치 CC 10분', menu: '두루치기, 몸국, 순대백반', tip: '도민·골퍼 단골 가성비 최고 백반. 28일 티오프 전 조식/아점 강추.' },
+    { id: 'f8', zone: 'haevichi', name: '성읍칠십리식당', loc: '표선면 성읍리 · 해비치 CC 10분', menu: '흑돼지 주물럭, 꿩감자국수, 더덕구이', tip: '해비치 CC에서 가장 가까운 대표 한식당. 단체 4인 식사 쾌적.' },
+    { id: 'f9', zone: 'haevichi', name: '만덕이네', loc: '표선면 표선리 · 해비치 CC 15분', menu: '접짝뼈국, 두루치기, 성게미역국', tip: '제주 전통 향토음식 접짝뼈국 맛집. 든든한 아침·점심 식사.' },
+    { id: 'f10', zone: 'haevichi', name: '표선칼국수', loc: '표선면 표선리 · 해비치 CC 15분', menu: '보말칼국수, 보말죽', tip: '라운딩 전후 속 편하게 먹기 좋은 진한 보말 국물.' },
+    { id: 'f11', zone: 'haevichi', name: '칠돈가 (표선직영점)', loc: '표선면 표선리 · 해비치 CC 15분', menu: '흑돼지 근고기, 김치찌개', tip: '직원분들이 직접 구워주는 흑돼지. 28일 라운딩 후 저녁 회식 추천.' },
+    { id: 'f12', zone: 'haevichi', name: '다미진횟집', loc: '표선해수욕장 인근 · 해비치 CC 15분', menu: '모둠회, 딱새우, 갈치회, 지리/매운탕', tip: '표선권 대표 횟집. 4인 상차림 푸짐하고 주차 편리.' },
+    { id: 'f13', zone: 'lotte', name: '춘심이네 본점', loc: '안덕면 창천리 · 롯데스카이힐 10분', menu: '통갈치구이, 통갈치조림', tip: '가시를 직접 발라주는 대형 갈치 전문점. 4인 점심·저녁 최적.' },
+    { id: 'f14', zone: 'lotte', name: '색달식당 중문본점', loc: '서귀포시 색달동 · 롯데스카이힐 8분', menu: '통갈치조림, 통갈치구이, 성게미역국', tip: '롯데스카이힐에서 가장 가까운 갈치 맛집. 홀 넓고 깔끔.' },
+    { id: 'f15', zone: 'lotte', name: '중문수두리보말칼국수', loc: '서귀포시 중문 · 롯데스카이힐 10분', menu: '보말칼국수, 보말죽, 톳성게김밥', tip: '29일 08:15 티오프 종료 후 깔끔한 점심 식사로 인기.' },
+    { id: 'f16', zone: 'lotte', name: '덕성원 (중문점)', loc: '서귀포시 중문 · 롯데스카이힐 10분', menu: '꽃게짬뽕, 게살볶음밥, 탕수육', tip: '제주 노포 중식당. 라운딩 후 얼큰한 짬뽕으로 해장하기 좋음.' },
+    { id: 'f17', zone: 'lotte', name: '해심가든', loc: '서귀포시 중문동 · 롯데스카이힐 10분', menu: '돼지생갈비, 양념갈비, 된장찌개', tip: '도민·골퍼들이 극찬하는 중문 생갈비 노포. 28일 저녁 추천.' },
+    { id: 'f18', zone: 'lotte', name: '숙성도 (중문점)', loc: '서귀포시 중문관광로 · 롯데스카이힐 10분', menu: '교차숙성 흑돼지 모둠, 갈치속젓', tip: '중문 숙소 이용 시 저녁 회식 베스트. 원격 웨이팅 확인.' }
+  ];
+
+  var state = { items: [], foods: [] };
+  var cloudCfg = { databaseURL: HARDCODED_DB_URL, roomId: HARDCODED_ROOM_ID };
+  var myIdentity = '익명';
+  var currentFoodFilter = 'all';
+
+  var eventSource = null;
+  var pollTimer = null;
+  var pushTimer = null;
+  var lastAppliedTs = 0;
+  var isPushing = false;
+
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function safeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) {}
+  }
+  function safeRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+
+  function extractDatabaseUrl(raw) {
+    if (!raw) return '';
+    var m = String(raw).match(/https?:\/\/[a-zA-Z0-9._-]+(?:firebasedatabase\.app|firebaseio\.com)/i);
+    if (m) return m[0].replace(/\/+$/, '');
+    var cleaned = String(raw).trim().replace(/\/+$/, '');
+    if (/^https:\/\/.+/i.test(cleaned)) return cleaned;
+    return '';
+  }
+
+  function sanitizeRoomId(raw) {
+    var s = String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    return s || 'jeju261227';
+  }
+
+  function getCloudEndpoint() {
+    if (!cloudCfg.databaseURL) return '';
+    return cloudCfg.databaseURL.replace(/\/+$/, '') + '/trips/' + encodeURIComponent(cloudCfg.roomId) + '.json';
+  }
+
+  function nowTimeStr() {
+    var d = new Date();
+    var hh = String(d.getHours()).padStart(2, '0');
+    var mm = String(d.getMinutes()).padStart(2, '0');
+    var ss = String(d.getSeconds()).padStart(2, '0');
+    return hh + ':' + mm + ':' + ss;
+  }
+
+  function isHostedWeb() {
+    return window.location.protocol === 'http:' || window.location.protocol === 'https:';
+  }
+
+  function updateCloudUI(mode, title, sub) {
+    var bar = document.getElementById('cloud-bar');
+    var dot = document.getElementById('cloud-dot');
+    var tEl = document.getElementById('cloud-status-title');
+    var sEl = document.getElementById('cloud-status-sub');
+    var syncBtn = document.getElementById('btn-manual-sync');
+    var linkBtn = document.getElementById('btn-copy-link');
+
+    bar.className = 'cloud-bar' + (mode === 'live' ? ' connected' : (mode === 'err' ? ' error' : ''));
+    dot.className = 'status-dot' + (mode === 'live' ? ' live' : (mode === 'syncing' ? ' syncing' : (mode === 'err' ? ' err' : '')));
+    tEl.textContent = title;
+    sEl.textContent = sub || '';
+
+    var hasCloud = !!cloudCfg.databaseURL;
+    syncBtn.style.display = hasCloud ? 'inline-flex' : 'none';
+    linkBtn.style.display = (hasCloud && isHostedWeb()) ? 'inline-flex' : 'none';
+  }
+
+  function loadCloudConfig() {
+    var db = '';
+    var room = '';
+
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('db')) db = extractDatabaseUrl(params.get('db'));
+      if (params.get('room')) room = sanitizeRoomId(params.get('room'));
+    } catch (e) {}
+
+    if (!db && HARDCODED_DB_URL) {
+      db = extractDatabaseUrl(HARDCODED_DB_URL);
+      room = room || sanitizeRoomId(HARDCODED_ROOM_ID);
+    }
+
+    if (!db) {
+      try {
+        var embC = document.getElementById('embedded-cloud');
+        if (embC && embC.textContent) {
+          var parsedC = JSON.parse(embC.textContent);
+          if (parsedC && parsedC.databaseURL) {
+            db = extractDatabaseUrl(parsedC.databaseURL);
+            room = room || sanitizeRoomId(parsedC.roomId);
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (!db) {
+      try {
+        var savedC = safeGet(CLOUD_STORAGE_KEY);
+        if (savedC) {
+          var pc = JSON.parse(savedC);
+          if (pc && pc.databaseURL) {
+            db = extractDatabaseUrl(pc.databaseURL);
+            room = room || sanitizeRoomId(pc.roomId);
+          }
+        }
+      } catch (e) {}
+    }
+
+    cloudCfg.databaseURL = db;
+    cloudCfg.roomId = room || 'jeju261227';
+
+    var savedId = safeGet(IDENTITY_KEY);
+    if (savedId) {
+      myIdentity = savedId;
+      var idSel = document.getElementById('my-identity');
+      if (idSel) idSel.value = myIdentity;
+    }
+
+    document.getElementById('cfg-db-url').value = cloudCfg.databaseURL;
+    document.getElementById('cfg-room-id').value = cloudCfg.roomId;
+  }
+
+  function loadInitialState() {
+    try {
+      var embEl = document.getElementById('embedded-state');
+      if (embEl && embEl.textContent && embEl.textContent.trim() !== 'null') {
+        var parsedEmb = JSON.parse(embEl.textContent);
+        if (parsedEmb && Array.isArray(parsedEmb.items)) {
+          state = parsedEmb;
+          if (!Array.isArray(state.foods)) state.foods = clone(DEFAULT_FOODS);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    try {
+      var raw = safeGet(STORAGE_KEY);
+      if (raw) {
+        var saved = JSON.parse(raw);
+        if (saved && Array.isArray(saved.items)) {
+          state = saved;
+          if (!Array.isArray(state.foods)) state.foods = clone(DEFAULT_FOODS);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    state = { items: clone(DEFAULT_ITEMS), foods: clone(DEFAULT_FOODS) };
+  }
+
+  function saveLocalOnly() {
+    safeSet(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function persistState(immediateCloud) {
+    saveLocalOnly();
+    if (!cloudCfg.databaseURL) return;
+    if (immediateCloud) {
+      clearTimeout(pushTimer);
+      pushToCloud();
+    } else {
+      updateCloudUI('syncing', '동기화 대기 중...', '방: ' + cloudCfg.roomId);
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(pushToCloud, 550);
+    }
+  }
+
+  function pushToCloud() {
+    var endpoint = getCloudEndpoint();
+    if (!endpoint) return;
+    isPushing = true;
+    var ts = Date.now();
+    lastAppliedTs = ts;
+    updateCloudUI('syncing', '클라우드 저장 중...', '방: ' + cloudCfg.roomId);
+
+    var payload = {
+      items: state.items,
+      foods: state.foods,
+      updatedAt: ts,
+      lastClientId: CLIENT_ID,
+      lastEditor: myIdentity
+    };
+
+    fetch(endpoint, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res) {
+      isPushing = false;
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      updateCloudUI('live', '실시간 클라우드 동기화 중', '방: ' + cloudCfg.roomId + ' · 저장됨 (' + nowTimeStr() + ')');
+    }).catch(function(err) {
+      isPushing = false;
+      updateCloudUI('err', '클라우드 저장 실패 (' + err.message + ')', 'Firebase 보안 규칙(테스트 모드) 또는 인터넷 연결을 확인하세요.');
+    });
+  }
+
+  function applyRemotePayload(data, notifyUser) {
+    if (!data || !Array.isArray(data.items)) return;
+    if (data.lastClientId === CLIENT_ID) return;
+    if (data.updatedAt && data.updatedAt <= lastAppliedTs) return;
+
+    lastAppliedTs = data.updatedAt || Date.now();
+
+    var prevIds = state.items.map(function(x) { return x.id; }).join(',');
+    var nextIds = data.items.map(function(x) { return x.id; }).join(',');
+
+    state.items = data.items;
+    if (Array.isArray(data.foods)) state.foods = data.foods;
+    saveLocalOnly();
+
+    if (prevIds === nextIds) {
+      syncScheduleDomInPlace();
+    } else {
+      renderSchedule();
+    }
+    renderFoods();
+
+    var editorLabel = (data.lastEditor && data.lastEditor !== '익명') ? (data.lastEditor + ' 님') : '친구';
+    updateCloudUI('live', '실시간 클라우드 동기화 중', '방: ' + cloudCfg.roomId + ' · ' + editorLabel + ' 반영 (' + nowTimeStr() + ')');
+    if (notifyUser) {
+      showToast('☁️ ' + editorLabel + '의 변경사항이 실시간 반영되었습니다!');
+    }
+  }
+
+  function syncScheduleDomInPlace() {
+    var activeEl = document.activeElement;
+    state.items.forEach(function(it) {
+      var tr = document.querySelector('tr[data-id="' + it.id + '"]');
+      if (!tr) return;
+      tr.className = it.cat === '골프' ? 'row-golf' : (it.cat === '식사' ? 'row-meal' : '');
+      var fields = [
+        { sel: '[data-field="time"]', val: it.time || '' },
+        { sel: '[data-field="cat"]', val: it.cat || '일정' },
+        { sel: '[data-field="title"]', val: it.title || '' },
+        { sel: '[data-field="memo"]', val: it.memo || '' },
+        { sel: '[data-field="cost"]', val: it.cost ? fmt(it.cost) : '' },
+        { sel: '[data-field="payer"]', val: it.payer || '' }
+      ];
+      fields.forEach(function(f) {
+        var el = tr.querySelector(f.sel);
+        if (el && el !== activeEl && el.value !== f.val) {
+          el.value = f.val;
+        }
+      });
+    });
+    recalcSettlement();
+  }
+
+  window.pullFromCloud = function(manual) {
+    var endpoint = getCloudEndpoint();
+    if (!endpoint) return Promise.resolve(null);
+    if (manual) updateCloudUI('syncing', '최신 내역 불러오는 중...', '방: ' + cloudCfg.roomId);
+
+    return fetch(endpoint, { cache: 'no-store' })
+      .then(function(res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        if (data === null) {
+          pushToCloud();
+          return null;
+        }
+        applyRemotePayload(data, false);
+        updateCloudUI('live', '실시간 클라우드 동기화 중', '방: ' + cloudCfg.roomId + ' · 최신화 (' + nowTimeStr() + ')');
+        if (manual) showToast('🔄 클라우드 최신 데이터로 동기화 완료!');
+        return data;
+      })
+      .catch(function(err) {
+        updateCloudUI('err', '클라우드 연결 실패 (' + err.message + ')', 'Database URL 또는 보안 규칙을 확인해 주세요.');
+        if (manual) showToast('⚠️ 동기화 실패: ' + err.message);
+        return null;
+      });
+  };
+
+  function stopRealtimeListeners() {
+    if (eventSource) {
+      try { eventSource.close(); } catch (e) {}
+      eventSource = null;
+    }
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+  }
+
+  function startRealtimeSync(initMode) {
+    stopRealtimeListeners();
+    var endpoint = getCloudEndpoint();
+    if (!endpoint) {
+      updateCloudUI('local', '로컬 모드 (내 기기 저장)', 'Firebase 연결 시 4명 실시간 동시 수정 가능');
+      return;
+    }
+
+    updateCloudUI('syncing', 'Firebase 연결 중...', '방: ' + cloudCfg.roomId);
+
+    var initialStep;
+    if (initMode === 'push') {
+      pushToCloud();
+      initialStep = Promise.resolve();
+    } else if (initMode === 'pull') {
+      lastAppliedTs = 0;
+      initialStep = window.pullFromCloud(false);
+    } else {
+      initialStep = window.pullFromCloud(false);
+    }
+
+    initialStep.then(function() {
+      if (typeof window.EventSource !== 'undefined') {
+        try {
+          eventSource = new EventSource(endpoint);
+          eventSource.addEventListener('put', function(ev) {
+            try {
+              var msg = JSON.parse(ev.data);
+              if (msg && msg.path === '/' && msg.data) {
+                applyRemotePayload(msg.data, true);
+              }
+            } catch (e) {}
+          });
+          eventSource.addEventListener('patch', function() {
+            window.pullFromCloud(false);
+          });
+          eventSource.addEventListener('cancel', function() {
+            updateCloudUI('err', 'Firebase 접근 권한 만료/거부', 'Firebase 콘솔에서 Realtime Database 규칙을 확인하세요.');
+            stopRealtimeListeners();
+          });
+          eventSource.onopen = function() {
+            updateCloudUI('live', '실시간 클라우드 동기화 중', '방: ' + cloudCfg.roomId + ' · 실시간 스트림 연결됨');
+          };
+          eventSource.onerror = function() {
+            if (!pollTimer && cloudCfg.databaseURL) {
+              pollTimer = setInterval(function() {
+                if (!document.hidden && !isPushing) window.pullFromCloud(false);
+              }, 5000);
+            }
+          };
+        } catch (e) {
+          pollTimer = setInterval(function() {
+            if (!document.hidden && !isPushing) window.pullFromCloud(false);
+          }, 4000);
+        }
+      } else {
+        pollTimer = setInterval(function() {
+          if (!document.hidden && !isPushing) window.pullFromCloud(false);
+        }, 4000);
+      }
+    });
+  }
+
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden && cloudCfg.databaseURL && !isPushing) {
+      window.pullFromCloud(false);
+    }
+  });
+
+  window.setMyIdentity = function(val) {
+    myIdentity = val || '익명';
+    safeSet(IDENTITY_KEY, myIdentity);
+    if (myIdentity !== '익명') showToast('👤 "' + myIdentity + '"(으)로 설정되었습니다.');
+  };
+
+  window.toggleCloudPanel = function() {
+    var p = document.getElementById('cloud-panel');
+    p.classList.toggle('open');
+    if (p.classList.contains('open')) {
+      document.getElementById('cfg-db-url').value = cloudCfg.databaseURL || '';
+      document.getElementById('cfg-room-id').value = cloudCfg.roomId || 'jeju261227';
+    }
+  };
+
+  window.saveAndConnectCloud = function() {
+    var rawUrl = document.getElementById('cfg-db-url').value;
+    var dbUrl = extractDatabaseUrl(rawUrl);
+    var room = sanitizeRoomId(document.getElementById('cfg-room-id').value);
+    var mode = document.getElementById('cfg-init-mode').value;
+
+    if (!dbUrl) {
+      alert('올바른 Firebase Realtime Database URL을 입력해 주세요.');
+      return;
+    }
+
+    cloudCfg.databaseURL = dbUrl;
+    cloudCfg.roomId = room;
+    safeSet(CLOUD_STORAGE_KEY, JSON.stringify(cloudCfg));
+    document.getElementById('cfg-db-url').value = dbUrl;
+    document.getElementById('cfg-room-id').value = room;
+    document.getElementById('cloud-panel').classList.remove('open');
+
+    startRealtimeSync(mode);
+    showToast('☁️ Firebase 실시간 동기화를 시작합니다!');
+  };
+
+  window.disconnectCloud = function() {
+    if (!confirm('클라우드 실시간 연결을 해제하고 로컬 모드로 전환할까요?')) return;
+    stopRealtimeListeners();
+    cloudCfg.databaseURL = '';
+    safeRemove(CLOUD_STORAGE_KEY);
+    document.getElementById('cfg-db-url').value = '';
+    document.getElementById('cloud-panel').classList.remove('open');
+    updateCloudUI('local', '로컬 모드 (내 기기 저장)', 'Firebase 연결 시 4명 실시간 동시 수정 가능');
+    showToast('로컬 모드로 전환했습니다.');
+  };
+
+  window.copyShareUrl = function() {
+    if (!cloudCfg.databaseURL) {
+      alert('먼저 Firebase 설정을 연결해 주세요.');
+      return;
+    }
+    if (!isHostedWeb()) {
+      showToast('💡 스마트폰 내 파일 경로는 공유할 수 없습니다. 웹호스팅(Netlify/GitHub)에 올린 뒤 링크를 공유해 주세요!');
+      return;
+    }
+    var base = window.location.origin + window.location.pathname;
+    var isDefault = (cloudCfg.databaseURL === HARDCODED_DB_URL && cloudCfg.roomId === HARDCODED_ROOM_ID);
+    var url = isDefault
+      ? base
+      : (base + '?db=' + encodeURIComponent(cloudCfg.databaseURL) + '&room=' + encodeURIComponent(cloudCfg.roomId));
+    copyText(url, '🔗 실시간 공유 링크를 복사했습니다! 카톡방에 붙여넣으세요.');
+  };
+
+  function fmt(num) {
+    var n = Math.round(Number(num) || 0);
+    return n.toLocaleString('ko-KR');
+  }
+  function parseCost(val) {
+    var digits = String(val || '').replace(/[^0-9]/g, '');
+    return digits ? parseInt(digits, 10) : 0;
+  }
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function() { el.classList.remove('show'); }, 2600);
+  }
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast(okMsg);
+      }).catch(function() { fallbackCopy(text, okMsg); });
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(okMsg);
+    } catch (e) {
+      alert(text);
+    }
+    document.body.removeChild(ta);
+  }
+
+  window.switchTab = function(tab) {
+    var s1 = document.getElementById('sheet-schedule');
+    var s2 = document.getElementById('sheet-food');
+    var b1 = document.getElementById('tab-btn-schedule');
+    var b2 = document.getElementById('tab-btn-food');
+    if (tab === 'food') {
+      s1.classList.remove('active');
+      s2.classList.add('active');
+      b1.classList.remove('active');
+      b2.classList.add('active');
+      renderFoods();
+    } else {
+      s2.classList.remove('active');
+      s1.classList.add('active');
+      b2.classList.remove('active');
+      b1.classList.add('active');
+    }
+  };
+
+  function renderSchedule() {
+    var container = document.getElementById('days-container');
+    var html = '';
+
+    DAY_SECTIONS.forEach(function(sec) {
+      var rows = state.items.filter(function(it) { return it.day === sec.key; });
+      var daySum = rows.reduce(function(acc, it) { return acc + (Number(it.cost) || 0); }, 0);
+
+      html += '<div class="card">';
+      html +=   '<div class="card-header">';
+      html +=     '<div>';
+      html +=       '<h2 class="card-title">' + escHtml(sec.title) + '</h2>';
+      html +=       '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">' + escHtml(sec.subtitle) + '</div>';
+      html +=     '</div>';
+      html +=     '<div class="day-header-meta">';
+      html +=       '<span class="day-subtotal" id="sub-' + sec.key + '">소계 ' + fmt(daySum) + '원</span>';
+      html +=       '<button type="button" class="btn btn-sm add-row-btn" onclick="addScheduleRow(\'' + sec.key + '\')">+ 항목 추가</button>';
+      html +=     '</div>';
+      html +=   '</div>';
+      html +=   '<div class="table-wrap">';
+      html +=     '<table class="itinerary-table">';
+      html +=       '<thead><tr>';
+      html +=         '<th style="width:86px;">시간</th>';
+      html +=         '<th style="width:90px;">구분</th>';
+      html +=         '<th style="min-width:210px;">일정 / 내역</th>';
+      html +=         '<th style="min-width:190px;">메모 / 장소</th>';
+      html +=         '<th style="width:122px;text-align:right;">비용 (원)</th>';
+      html +=         '<th style="width:106px;">지출자</th>';
+      html +=         '<th style="width:40px;"></th>';
+      html +=       '</tr></thead><tbody>';
+
+      rows.forEach(function(it) {
+        var rowCls = it.cat === '골프' ? 'row-golf' : (it.cat === '식사' ? 'row-meal' : '');
+        var cats = ['일정', '골프', '식사', '숙박', '이동', '기타'];
+        var catOpts = cats.map(function(c) {
+          return '<option value="' + c + '"' + (it.cat === c ? ' selected' : '') + '>' + c + '</option>';
+        }).join('');
+
+        var payerOpts = '<option value="">미지정</option>' + MEMBERS.map(function(m) {
+          return '<option value="' + m.name + '"' + (it.payer === m.name ? ' selected' : '') + '>' + m.name + '</option>';
+        }).join('');
+
+        var costStr = it.cost ? fmt(it.cost) : '';
+
+        html += '<tr class="' + rowCls + '" data-id="' + escHtml(it.id) + '">';
+        html +=   '<td data-label="시간"><input type="text" data-field="time" class="inp inp-time" value="' + escHtml(it.time) + '" oninput="updateItem(\'' + escHtml(it.id) + '\',\'time\',this.value)"></td>';
+        html +=   '<td data-label="구분"><select data-field="cat" class="sel sel-cat" onchange="updateItem(\'' + escHtml(it.id) + '\',\'cat\',this.value,true)">' + catOpts + '</select></td>';
+        html +=   '<td data-label="일정 / 내역"><input type="text" data-field="title" class="inp" value="' + escHtml(it.title) + '" placeholder="일정 또는 지출 항목" oninput="updateItem(\'' + escHtml(it.id) + '\',\'title\',this.value)"></td>';
+        html +=   '<td data-label="메모 / 장소"><input type="text" data-field="memo" class="inp" value="' + escHtml(it.memo) + '" placeholder="메모 입력" oninput="updateItem(\'' + escHtml(it.id) + '\',\'memo\',this.value)"></td>';
+        html +=   '<td data-label="비용 (원)"><input type="text" data-field="cost" inputmode="numeric" class="inp inp-cost" value="' + costStr + '" placeholder="0" oninput="updateCost(\'' + escHtml(it.id) + '\',this)"></td>';
+        html +=   '<td data-label="지출자"><select data-field="payer" class="sel sel-payer" onchange="updateItem(\'' + escHtml(it.id) + '\',\'payer\',this.value,false,true)">' + payerOpts + '</select></td>';
+        html +=   '<td class="mobile-del-cell"><button type="button" class="del-btn" title="삭제" onclick="deleteItem(\'' + escHtml(it.id) + '\')">✕</button></td>';
+        html += '</tr>';
+      });
+
+      html +=       '</tbody></table>';
+      html +=   '</div>';
+      html += '</div>';
+    });
+
+    container.innerHTML = html;
+    recalcSettlement();
+  }
+
+  window.updateItem = function(id, field, value, rerenderRowClass, immediatePush) {
+    var item = state.items.find(function(x) { return x.id === id; });
+    if (!item) return;
+    item[field] = value;
+    if (rerenderRowClass) {
+      var tr = document.querySelector('tr[data-id="' + id + '"]');
+      if (tr) tr.className = value === '골프' ? 'row-golf' : (value === '식사' ? 'row-meal' : '');
+    }
+    if (field === 'payer') recalcSettlement();
+    persistState(!!immediatePush);
+  };
+
+  window.updateCost = function(id, inputEl) {
+    var num = parseCost(inputEl.value);
+    var item = state.items.find(function(x) { return x.id === id; });
+    if (!item) return;
+    item.cost = num;
+    inputEl.value = num > 0 ? fmt(num) : '';
+    recalcSettlement();
+    persistState(false);
+  };
+
+  window.addScheduleRow = function(dayKey) {
+    state.items.push({
+      id: dayKey + '_' + Date.now(),
+      day: dayKey,
+      time: '',
+      cat: '일정',
+      title: '',
+      memo: '',
+      cost: 0,
+      payer: ''
+    });
+    renderSchedule();
+    persistState(true);
+    showToast('새 일정/비용 항목을 추가했습니다.');
+  };
+
+  window.deleteItem = function(id) {
+    if (!confirm('이 항목을 삭제할까요?')) return;
+    state.items = state.items.filter(function(x) { return x.id !== id; });
+    renderSchedule();
+    persistState(true);
+    showToast('항목을 삭제했습니다.');
+  };
+
+  function calculateSettlementData() {
+    var total = 0;
+    var unassigned = 0;
+    var paidBy = {};
+    MEMBERS.forEach(function(m) { paidBy[m.name] = 0; });
+
+    DAY_SECTIONS.forEach(function(sec) {
+      var sub = 0;
+      state.items.forEach(function(it) {
+        if (it.day === sec.key) sub += (Number(it.cost) || 0);
+      });
+      var subEl = document.getElementById('sub-' + sec.key);
+      if (subEl) subEl.textContent = '소계 ' + fmt(sub) + '원';
+    });
+
+    state.items.forEach(function(it) {
+      var c = Number(it.cost) || 0;
+      if (c <= 0) return;
+      total += c;
+      if (it.payer && paidBy.hasOwnProperty(it.payer)) {
+        paidBy[it.payer] += c;
+      } else {
+        unassigned += c;
+      }
+    });
+
+    var assignedTotal = total - unassigned;
+    var perPersonAll = total / MEMBERS.length;
+    var perPersonAssigned = assignedTotal / MEMBERS.length;
+
+    var balances = MEMBERS.map(function(m) {
+      return {
+        name: m.name,
+        team: m.team,
+        paid: paidBy[m.name],
+        diff: paidBy[m.name] - perPersonAssigned
+      };
+    });
+
+    var debtors = balances.filter(function(b) { return b.diff < -0.5; })
+      .map(function(b) { return { name: b.name, amt: -b.diff }; })
+      .sort(function(a, b) { return b.amt - a.amt; });
+    var creditors = balances.filter(function(b) { return b.diff > 0.5; })
+      .map(function(b) { return { name: b.name, amt: b.diff }; })
+      .sort(function(a, b) { return b.amt - a.amt; });
+
+    var transfers = [];
+    var i = 0, j = 0;
+    while (i < debtors.length && j < creditors.length) {
+      var sendAmt = Math.min(debtors[i].amt, creditors[j].amt);
+      if (sendAmt >= 1) {
+        transfers.push({
+          from: debtors[i].name,
+          to: creditors[j].name,
+          amount: Math.round(sendAmt)
+        });
+      }
+      debtors[i].amt -= sendAmt;
+      creditors[j].amt -= sendAmt;
+      if (debtors[i].amt < 0.5) i++;
+      if (creditors[j].amt < 0.5) j++;
+    }
+
+    return {
+      total: total,
+      unassigned: unassigned,
+      assignedTotal: assignedTotal,
+      perPersonAll: perPersonAll,
+      balances: balances,
+      transfers: transfers
+    };
+  }
+
+  function recalcSettlement() {
+    var d = calculateSettlementData();
+
+    document.getElementById('top-total').textContent = fmt(d.total) + '원';
+    document.getElementById('top-per-person').textContent = fmt(d.perPersonAll) + '원';
+    document.getElementById('sum-total').textContent = fmt(d.total) + '원';
+    document.getElementById('sum-per-person').textContent = fmt(d.perPersonAll) + '원';
+    var unEl = document.getElementById('sum-unassigned');
+    unEl.textContent = fmt(d.unassigned) + '원';
+    unEl.style.color = d.unassigned > 0 ? 'var(--danger)' : 'var(--text-muted)';
+
+    var mHtml = d.balances.map(function(b) {
+      var rounded = Math.round(b.diff);
+      var diffClass = rounded > 0 ? 'bal-plus' : (rounded < 0 ? 'bal-minus' : 'bal-zero');
+      var diffText = rounded > 0 ? ('+' + fmt(rounded) + '원 (받을 돈)')
+                   : (rounded < 0 ? (fmt(rounded) + '원 (보낼 돈)') : '0원 (정산 완료)');
+      return (
+        '<div class="member-card">' +
+          '<div class="m-name">' + escHtml(b.name) + '</div>' +
+          '<div class="m-team">' + escHtml(b.team) + '</div>' +
+          '<div class="m-row"><span>지출 합계</span><strong>' + fmt(b.paid) + '원</strong></div>' +
+          '<div class="m-row"><span>정산 차액</span><span class="' + diffClass + '">' + diffText + '</span></div>' +
+        '</div>'
+      );
+    }).join('');
+    document.getElementById('member-summary-grid').innerHTML = mHtml;
+
+    var tEl = document.getElementById('transfer-list');
+    if (d.assignedTotal === 0) {
+      tEl.innerHTML = '<div class="transfer-item" style="color:var(--text-muted);">위 일정표에 비용과 지출자를 입력하면 최소 이체 정산 내역이 자동으로 계산됩니다.</div>';
+    } else if (d.transfers.length === 0) {
+      tEl.innerHTML = '<div class="transfer-item" style="color:var(--primary);font-weight:700;">✅ 4명 모두 동일하게 지출하여 추가 송금이 필요 없습니다!</div>';
+    } else {
+      tEl.innerHTML = d.transfers.map(function(tr) {
+        return (
+          '<div class="transfer-item">' +
+            '<div><strong>' + escHtml(tr.from) + '</strong> 님이 &nbsp;➔&nbsp; <strong>' + escHtml(tr.to) + '</strong> 님에게 송금</div>' +
+            '<div class="transfer-amount">' + fmt(tr.amount) + '원</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    var warnEl = document.getElementById('unassigned-warning');
+    if (d.unassigned > 0) {
+      warnEl.innerHTML = '<div class="warn-unassigned">⚠️ 지출자가 선택되지 않은 금액이 <strong>' + fmt(d.unassigned) + '원</strong> 있습니다. 송금 정산에 포함하려면 위 일정표에서 지출자를 선택해 주세요.</div>';
+    } else {
+      warnEl.innerHTML = '';
+    }
+  }
+
+  window.setFoodFilter = function(zone) {
+    currentFoodFilter = zone;
+    document.querySelectorAll('.filter-btn').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-zone') === zone);
+    });
+    renderFoods();
+  };
+
+  window.toggleAddFoodForm = function() {
+    document.getElementById('add-food-box').classList.toggle('open');
+  };
+
+  window.addCustomFood = function() {
+    var zone = document.getElementById('nf-zone').value;
+    var name = document.getElementById('nf-name').value.trim();
+    var loc  = document.getElementById('nf-loc').value.trim() || '제주도';
+    var menu = document.getElementById('nf-menu').value.trim() || '대표 메뉴 미입력';
+    var tip  = document.getElementById('nf-tip').value.trim() || '친구 추천 맛집';
+
+    if (!name) {
+      alert('식당 이름을 입력해 주세요.');
+      return;
+    }
+
+    state.foods.unshift({
+      id: 'custom_' + Date.now(),
+      zone: zone,
+      name: name,
+      loc: loc,
+      menu: menu,
+      tip: tip,
+      custom: true
+    });
+
+    document.getElementById('nf-name').value = '';
+    document.getElementById('nf-loc').value = '';
+    document.getElementById('nf-menu').value = '';
+    document.getElementById('nf-tip').value = '';
+    toggleAddFoodForm();
+    setFoodFilter('all');
+    persistState(true);
+    showToast('"' + name + '" 맛집을 목록에 추가했습니다.');
+  };
+
+  window.deleteCustomFood = function(id) {
+    state.foods = state.foods.filter(function(f) { return f.id !== id; });
+    renderFoods();
+    persistState(true);
+    showToast('추가한 맛집을 삭제했습니다.');
+  };
+
+  window.applyFoodToSchedule = function(foodId) {
+    var sel = document.getElementById('slot-' + foodId);
+    if (!sel) return;
+    var slotId = sel.value;
+    var food = state.foods.find(function(f) { return f.id === foodId; });
+    var item = state.items.find(function(it) { return it.id === slotId; });
+    var slotMeta = MEAL_SLOTS.find(function(s) { return s.id === slotId; });
+
+    if (!food) return;
+    if (!item) {
+      var dayKey = slotId.split('_')[1] || 'd1';
+      item = { id: slotId, day: dayKey, time: '', cat: '식사', title: '', memo: '', cost: 0, payer: '' };
+      state.items.push(item);
+    }
+
+    var prefix = slotMeta ? slotMeta.label.replace(/\([월화수목금토일]\)/g, '') : '식사';
+    item.title = prefix + ' · ' + food.name;
+    item.memo = food.menu + ' (' + food.loc + ')';
+    renderSchedule();
+    persistState(true);
+    showToast('✅ ' + (slotMeta ? slotMeta.label : '일정') + '에 "' + food.name + '" 반영 완료!');
+  };
+
+  function renderFoods() {
+    var list = currentFoodFilter === 'all'
+      ? state.foods
+      : state.foods.filter(function(f) { return f.zone === currentFoodFilter; });
+
+    var zoneLabel = {
+      airport: { text: '✈️ 제주공항 인근', cls: 'z-airport' },
+      haevichi: { text: '⛳ 해비치 CC (표선)', cls: 'z-haevichi' },
+      lotte: { text: '⛳ 롯데스카이힐 CC (중문)', cls: 'z-lotte' }
+    };
+
+    var slotOpts = MEAL_SLOTS.map(function(s) {
+      return '<option value="' + s.id + '">' + s.label + '</option>';
+    }).join('');
+
+    var html = list.map(function(f) {
+      var z = zoneLabel[f.zone] || zoneLabel.airport;
+      var q = encodeURIComponent('제주 ' + f.name);
+      var naverUrl = 'https://map.naver.com/p/search/' + q;
+      var kakaoUrl = 'https://map.kakao.com/?q=' + q;
+
+      return (
+        '<div class="food-card">' +
+          '<div>' +
+            '<div class="food-top">' +
+              '<h3 class="food-name">' + escHtml(f.name) + '</h3>' +
+              '<div style="display:flex;align-items:center;gap:4px;">' +
+                '<span class="zone-badge ' + z.cls + '">' + z.text + '</span>' +
+                (f.custom ? '<button type="button" class="del-btn" style="padding:2px 5px;" onclick="deleteCustomFood(\'' + escHtml(f.id) + '\')">✕</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<p class="food-meta">📍 ' + escHtml(f.loc) + '</p>' +
+          '</div>' +
+          '<div class="food-menu"><strong>대표 메뉴:</strong> ' + escHtml(f.menu) + '</div>' +
+          '<p class="food-tip">💡 ' + escHtml(f.tip) + '</p>' +
+          '<div class="food-actions">' +
+            '<div class="map-links">' +
+              '<a class="map-btn map-naver" href="' + naverUrl + '" target="_blank" rel="noopener">N 네이버 지도</a>' +
+              '<a class="map-btn map-kakao" href="' + kakaoUrl + '" target="_blank" rel="noopener">K 카카오맵</a>' +
+            '</div>' +
+            '<div class="apply-row">' +
+              '<select class="sel" id="slot-' + escHtml(f.id) + '">' + slotOpts + '</select>' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="applyFoodToSchedule(\'' + escHtml(f.id) + '\')">일정에 반영</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    document.getElementById('food-grid').innerHTML = html;
+  }
+
+  window.copyKakaoSummary = function() {
+    var d = calculateSettlementData();
+    var lines = [];
+    lines.push('[2026 제주 골프 & 여행 4인 정산서]');
+    lines.push('📅 12/27(일) ~ 12/29(화) | 김철웅·이정철·김태훈·임종현');
+    lines.push('------------------------------');
+    lines.push('💰 총 공동 경비: ' + fmt(d.total) + '원');
+    lines.push('👤 1인당 부담액 (÷4): ' + fmt(d.perPersonAll) + '원');
+    lines.push('');
+    lines.push('[지출 내역]');
+    var hasPaidItem = false;
+    state.items.forEach(function(it) {
+      if ((Number(it.cost) || 0) > 0) {
+        hasPaidItem = true;
+        lines.push('• ' + (it.title || '항목') + ': ' + fmt(it.cost) + '원 (' + (it.payer || '미지정') + ')');
+      }
+    });
+    if (!hasPaidItem) lines.push('• 아직 입력된 지출 내역이 없습니다.');
+
+    lines.push('');
+    lines.push('[개인별 지출 합계]');
+    d.balances.forEach(function(b) {
+      lines.push('• ' + b.name + ': ' + fmt(b.paid) + '원');
+    });
+
+    lines.push('');
+    lines.push('[송금 정산 안내]');
+    if (d.transfers.length === 0) {
+      lines.push('• 정산할 송금 내역이 없습니다.');
+    } else {
+      d.transfers.forEach(function(tr) {
+        lines.push('👉 ' + tr.from + ' → ' + tr.to + ': ' + fmt(tr.amount) + '원');
+      });
+    }
+    if (d.unassigned > 0) {
+      lines.push('⚠️ 지출자 미지정 금액: ' + fmt(d.unassigned) + '원');
+    }
+
+    copyText(lines.join('\n'), '💬 카톡 공유용 정산 내역을 복사했습니다!');
+  };
+
+  window.exportHtmlFile = function() {
+    try {
+      var docClone = document.documentElement.cloneNode(true);
+      var emb = docClone.querySelector('#embedded-state');
+      if (emb) emb.textContent = JSON.stringify(state).replace(/</g, '\\u003c');
+
+      var embCloud = docClone.querySelector('#embedded-cloud');
+      if (embCloud) embCloud.textContent = JSON.stringify(cloudCfg).replace(/</g, '\\u003c');
+
+      var toastClone = docClone.querySelector('#toast');
+      if (toastClone) toastClone.className = 'toast';
+
+      var panelClone = docClone.querySelector('#cloud-panel');
+      if (panelClone) panelClone.classList.remove('open');
+
+      var fullHtml = '\uFEFF<!DOCTYPE html>\n' + docClone.outerHTML;
+      var blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      showToast('💾 index.html 저장 완료! 이 파일을 무료 호스팅에 올리면 바로 공유됩니다.');
+    } catch (e) {
+      alert('파일 저장 중 오류가 발생했습니다: ' + e.message);
+    }
+  };
+
+  window.resetAllData = function() {
+    if (!confirm('입력한 비용과 수정한 일정을 모두 초기 상태로 되돌릴까요?' + (cloudCfg.databaseURL ? '\n(클라우드 데이터도 함께 초기화됩니다)' : ''))) return;
+    state = { items: clone(DEFAULT_ITEMS), foods: clone(DEFAULT_FOODS) };
+    renderSchedule();
+    renderFoods();
+    persistState(true);
+    showToast('초기 상태로 복원했습니다.');
+  };
+
+  loadCloudConfig();
+  loadInitialState();
+  renderSchedule();
+  renderFoods();
+  if (cloudCfg.databaseURL) {
+    startRealtimeSync('smart');
+  } else {
+    updateCloudUI('local', '로컬 모드 (내 기기 저장)', 'Firebase 연결 시 4명 실시간 동시 수정 가능');
+  }
+})();
+</script>
+</body>
+</html>
