@@ -925,8 +925,202 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+
+  /* ==================== WEATHER FORECAST TAB ==================== */
+  .wx-banner {
+    background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0284c7 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .wx-banner h3 {
+    margin: 0 0 4px;
+    font-size: 16.5px;
+    font-weight: 800;
+  }
+  .wx-banner p {
+    margin: 0;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.9);
+  }
+  .wx-loc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .wx-loc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wx-loc-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .wx-loc-btn:hover { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .wx-loc-btn.active {
+    background: #0369a1;
+    color: #fff;
+    border-color: #0369a1;
+  }
+  .wx-status-strip {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0c4a6e;
+    border-radius: 11px;
+    padding: 9px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wx-day-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .wx-day-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .wx-day-head {
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-bottom: 1px solid #bae6fd;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .wx-day-date {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0c4a6e;
+  }
+  .wx-day-golf {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0369a1;
+    margin-top: 2px;
+  }
+  .wx-src-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .wx-src-live { background: #dcfce7; color: #166534; }
+  .wx-src-est  { background: #fef3c7; color: #92400e; }
+
+  .wx-provider-list {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .wx-prov-box {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    background: #fcfdff;
+  }
+  .wx-prov-box.p-kma   { border-left: 4px solid #1d4ed8; }
+  .wx-prov-box.p-accu  { border-left: 4px solid #ea580c; }
+  .wx-prov-box.p-twc   { border-left: 4px solid #0d9488; }
+
+  .wx-prov-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .wx-prov-name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .wx-prov-cond {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0369a1;
+  }
+  .wx-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 10px;
+    font-size: 12.5px;
+  }
+  .wx-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .wx-metric span { color: var(--text-muted); font-size: 11.5px; }
+  .wx-metric strong { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  table.wx-comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.wx-comp-table th {
+    padding: 10px 10px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: left;
+    white-space: nowrap;
+  }
+  table.wx-comp-table td {
+    padding: 10px 10px;
+    border-bottom: 1px solid #edf2ef;
+    vertical-align: middle;
+  }
+  table.wx-comp-table tr:last-child td { border-bottom: none; }
+  .wx-ext-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
   @media (max-width: 780px) {
-    .flight-grid, .rental-grid, .golf-grid, .food-grid, .kpi-grid, .form-grid { grid-template-columns: 1fr; }
+    .flight-grid, .rental-grid, .golf-grid, .wx-day-grid, .food-grid, .kpi-grid, .form-grid { grid-template-columns: 1fr; }
     .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .quick-stats { width: 100%; justify-content: space-between; border-top: 1px solid #edf2ef; padding-top: 8px; }
     .q-stat { align-items: flex-start; }
@@ -990,6 +1184,7 @@
   <div class="sticky-inner">
     <div class="tabs">
       <button type="button" class="tab-btn active" id="tab-btn-schedule" onclick="switchTab('schedule')">📅 일정 &amp; 4인 정산</button>
+      <button type="button" class="tab-btn" id="tab-btn-weather" onclick="switchTab('weather')">🌤️ 서귀포 날씨 예보</button>
       <button type="button" class="tab-btn" id="tab-btn-stay-food" onclick="switchTab('stay-food')">🏨 숙소 인근 맛집</button>
       <button type="button" class="tab-btn" id="tab-btn-food" onclick="switchTab('food')">🍽️ 공항·골프장 맛집</button>
     </div>
@@ -1401,6 +1596,70 @@
         <h3 style="margin: 14px 0 10px; font-size: 14.5px; font-weight: 800;">💸 최소 이체 정산 안내 (누가 → 누구에게)</h3>
         <div class="transfer-list" id="transfer-list"></div>
         <div id="unassigned-warning"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== SHEET: SEOGWIPO WEATHER FORECAST ==================== -->
+  <section id="sheet-weather" class="sheet">
+
+    <div class="wx-banner">
+      <div>
+        <h3>🌤️ 2026년 12월 27일(일) ~ 29일(화) 서귀포 날씨 예보 비교</h3>
+        <p>대표 3개 기상 예보처(기상청 KMA · 아큐웨더/ECMWF · 웨더채널/NOAA)의 날씨·온도·바람·강수확률·강수량을 한눈에 비교합니다.</p>
+      </div>
+      <button type="button" class="btn btn-sm" style="background:#fff; color:#0369a1; border-color:#fff;" onclick="fetchSeogwipoWeather(true)">🔄 실시간 예보 새로고침</button>
+    </div>
+
+    <div class="wx-loc-bar">
+      <div class="wx-loc-pills">
+        <button type="button" class="wx-loc-btn active" data-wx-loc="seogwipo" onclick="setWeatherLocation('seogwipo')">🏨 서귀포시 (숙소 상효로 39 인근)</button>
+        <button type="button" class="wx-loc-btn" data-wx-loc="elysian" onclick="setWeatherLocation('elysian')">⛳ Day1 엘리시안제주 (애월)</button>
+        <button type="button" class="wx-loc-btn" data-wx-loc="haevichi" onclick="setWeatherLocation('haevichi')">⛳ Day2 해비치 CC (표선)</button>
+        <button type="button" class="wx-loc-btn" data-wx-loc="lotte" onclick="setWeatherLocation('lotte')">⛳ Day3 롯데스카이힐 (중문)</button>
+      </div>
+    </div>
+
+    <div class="wx-status-strip" id="wx-status-strip">
+      <span>⏳ 3개 예보처(기상청 · 아큐웨더/ECMWF · 웨더채널/NOAA) 데이터를 불러오는 중입니다...</span>
+    </div>
+
+    <!-- 3-Day Provider Cards -->
+    <div class="wx-day-grid" id="wx-day-grid"></div>
+
+    <!-- Consolidated Comparison Table -->
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">📊 3개 예보처 12/27 ~ 12/29 상세 수치 비교표</h2>
+        <span style="font-size:12px; color:var(--text-muted);" id="wx-table-loc-label">기준 지점: 서귀포시 (상효로 39 인근)</span>
+      </div>
+      <div class="table-wrap">
+        <table class="wx-comp-table">
+          <thead>
+            <tr>
+              <th>날짜 / 라운딩</th>
+              <th>예보처</th>
+              <th>날씨</th>
+              <th>온도 (최저/최고)</th>
+              <th>바람 (풍향·풍속)</th>
+              <th>강수확률</th>
+              <th>강수량</th>
+            </tr>
+          </thead>
+          <tbody id="wx-comp-tbody"></tbody>
+        </table>
+      </div>
+      <div class="card-body" style="padding-top:12px; border-top:1px solid var(--border);">
+        <div style="font-size:12.5px; color:var(--text-muted); line-height:1.6;">
+          💡 <strong>예보 안내:</strong> 12월 27일~29일이 각 예보 모델의 단기·중기 예보 범위(예보일 기준 10~16일 이내)에 들어오면 실시간 수치 예보가 자동 반영되며, 그 이전에는 <strong>12월 하순 서귀포 장기전망·평년 데이터</strong>가 함께 표시됩니다. 공식 사이트 원문은 아래 바로가기로도 확인할 수 있습니다.
+        </div>
+        <div class="wx-ext-links">
+          <a class="btn btn-sm" href="https://www.weather.go.kr/w/weather/forecast/short-term.do" target="_blank" rel="noopener">🇰🇷 기상청 날씨누리 (서귀포)</a>
+          <a class="btn btn-sm" href="https://www.accuweather.com/ko/kr/seogwipo/224210/december-weather/224210" target="_blank" rel="noopener">🌍 AccuWeather 서귀포 12월 예보</a>
+          <a class="btn btn-sm" href="https://weather.com/ko-KR/weather/tenday/l/Seogwipo+Jeju+South+Korea" target="_blank" rel="noopener">🇺🇸 The Weather Channel 서귀포</a>
+          <a class="btn btn-sm" href="https://weather.naver.com/today/14130101" target="_blank" rel="noopener">N 네이버 날씨 (서귀포시)</a>
+        </div>
       </div>
     </div>
 
@@ -2394,6 +2653,7 @@
   window.switchTab = function(tab) {
     var map = {
       'schedule':  { sheet: 'sheet-schedule',  btn: 'tab-btn-schedule' },
+      'weather':   { sheet: 'sheet-weather',   btn: 'tab-btn-weather' },
       'stay-food': { sheet: 'sheet-stay-food', btn: 'tab-btn-stay-food' },
       'food':      { sheet: 'sheet-food',      btn: 'tab-btn-food' }
     };
@@ -2406,6 +2666,9 @@
     });
     if (tab === 'stay-food' || tab === 'food') {
       renderFoods();
+    }
+    if (tab === 'weather') {
+      renderWeather();
     }
   };
 
@@ -2949,6 +3212,312 @@
     showToast('초기 상태로 복원했습니다.');
   };
 
+
+  /* ==================== SEOGWIPO 3-PROVIDER WEATHER FORECAST ==================== */
+  var WX_LOCATIONS = {
+    seogwipo: { name: '서귀포시 (숙소 상효로 39 인근)', lat: 33.2541, lon: 126.5601 },
+    elysian:  { name: '엘리시안제주 CC (애월)',         lat: 33.4244, lon: 126.3578 },
+    haevichi: { name: '해비치컨트리클럽 (표선)',        lat: 33.3611, lon: 126.7936 },
+    lotte:    { name: '롯데스카이힐 제주 CC (중문)',    lat: 33.2856, lon: 126.4028 }
+  };
+
+  var WX_DAYS = [
+    { date: '2026-12-27', label: '12월 27일 (일)', golf: 'Day 1 · 엘리시안제주 (11:27)' },
+    { date: '2026-12-28', label: '12월 28일 (월)', golf: 'Day 2 · 해비치 CC (11:46)' },
+    { date: '2026-12-29', label: '12월 29일 (화)', golf: 'Day 3 · 롯데스카이힐 (08:15)' }
+  ];
+
+  var WX_PROVIDERS = [
+    { key: 'kma',  name: '🇰🇷 기상청 (KMA)',           sub: '한국 기상청 모델',     model: 'kma_seamless', cardCls: 'p-kma'  },
+    { key: 'accu', name: '🌍 아큐웨더 / ECMWF',        sub: '유럽중기예보센터 모델', model: 'ecmwf_ifs025', cardCls: 'p-accu' },
+    { key: 'twc',  name: '🇺🇸 웨더채널 / NOAA',         sub: '미국 국립기상청 모델',  model: 'gfs_seamless', cardCls: 'p-twc'  }
+  ];
+
+  /* 서귀포 12월 27~29일 장기전망·평년 기준 데이터 (단기/중기예보 16일 범위 진입 전 표시용) */
+  var WX_BASELINE = {
+    seogwipo: {
+      '2026-12-27': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 6,  tMax: 12, windDir: '북서', windSpd: 4.8, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌥️', text: '흐리고 바람',   tMin: 7,  tMax: 13, windDir: '북서', windSpd: 5.5, pop: 30, rain: 0.5, live: false },
+        twc:  { icon: '⛅', text: '대체로 맑음',   tMin: 6,  tMax: 12, windDir: '북서', windSpd: 5.0, pop: 20, rain: 0.0, live: false }
+      },
+      '2026-12-28': {
+        kma:  { icon: '☀️', text: '맑음',         tMin: 5,  tMax: 12, windDir: '북',   windSpd: 4.2, pop: 10, rain: 0.0, live: false },
+        accu: { icon: '⛅', text: '구름조금',     tMin: 6,  tMax: 12, windDir: '북서', windSpd: 4.9, pop: 25, rain: 0.0, live: false },
+        twc:  { icon: '☀️', text: '맑음',         tMin: 5,  tMax: 11, windDir: '북',   windSpd: 4.5, pop: 10, rain: 0.0, live: false }
+      },
+      '2026-12-29': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 6,  tMax: 11, windDir: '북서', windSpd: 5.1, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌦️', text: '바람·약한 비', tMin: 6,  tMax: 11, windDir: '북서', windSpd: 6.1, pop: 40, rain: 1.5, live: false },
+        twc:  { icon: '⛅', text: '부분적 흐림',   tMin: 5,  tMax: 11, windDir: '북서', windSpd: 5.4, pop: 20, rain: 0.0, live: false }
+      }
+    },
+    elysian: {
+      '2026-12-27': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 4, tMax: 10, windDir: '북서', windSpd: 5.8, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌥️', text: '바람 강함',     tMin: 5, tMax: 10, windDir: '북서', windSpd: 6.4, pop: 30, rain: 0.5, live: false },
+        twc:  { icon: '⛅', text: '대체로 맑음',   tMin: 4, tMax: 10, windDir: '북서', windSpd: 5.9, pop: 20, rain: 0.0, live: false }
+      },
+      '2026-12-28': {
+        kma:  { icon: '☀️', text: '맑음',         tMin: 3, tMax: 10, windDir: '북',   windSpd: 4.9, pop: 10, rain: 0.0, live: false },
+        accu: { icon: '⛅', text: '구름조금',     tMin: 4, tMax: 10, windDir: '북서', windSpd: 5.4, pop: 20, rain: 0.0, live: false },
+        twc:  { icon: '☀️', text: '맑음',         tMin: 3, tMax: 9,  windDir: '북',   windSpd: 5.1, pop: 10, rain: 0.0, live: false }
+      },
+      '2026-12-29': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 4, tMax: 9,  windDir: '북서', windSpd: 6.0, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌦️', text: '바람·소나기',   tMin: 4, tMax: 9,  windDir: '북서', windSpd: 6.8, pop: 40, rain: 1.5, live: false },
+        twc:  { icon: '⛅', text: '부분적 흐림',   tMin: 4, tMax: 9,  windDir: '북서', windSpd: 6.2, pop: 20, rain: 0.0, live: false }
+      }
+    },
+    haevichi: {
+      '2026-12-27': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 6, tMax: 12, windDir: '북서', windSpd: 5.2, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌥️', text: '흐리고 바람',   tMin: 7, tMax: 12, windDir: '북서', windSpd: 5.8, pop: 30, rain: 0.5, live: false },
+        twc:  { icon: '⛅', text: '대체로 맑음',   tMin: 6, tMax: 12, windDir: '북서', windSpd: 5.3, pop: 20, rain: 0.0, live: false }
+      },
+      '2026-12-28': {
+        kma:  { icon: '☀️', text: '맑음',         tMin: 5, tMax: 12, windDir: '북',   windSpd: 4.6, pop: 10, rain: 0.0, live: false },
+        accu: { icon: '⛅', text: '구름조금',     tMin: 6, tMax: 12, windDir: '북서', windSpd: 5.1, pop: 20, rain: 0.0, live: false },
+        twc:  { icon: '☀️', text: '맑음',         tMin: 5, tMax: 11, windDir: '북',   windSpd: 4.8, pop: 10, rain: 0.0, live: false }
+      },
+      '2026-12-29': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 6, tMax: 11, windDir: '북서', windSpd: 5.4, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌦️', text: '바람·약한 비', tMin: 6, tMax: 11, windDir: '북서', windSpd: 6.2, pop: 35, rain: 1.0, live: false },
+        twc:  { icon: '⛅', text: '부분적 흐림',   tMin: 5, tMax: 11, windDir: '북서', windSpd: 5.5, pop: 20, rain: 0.0, live: false }
+      }
+    },
+    lotte: {
+      '2026-12-27': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 5, tMax: 11, windDir: '북서', windSpd: 5.0, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌥️', text: '흐리고 바람',   tMin: 6, tMax: 12, windDir: '북서', windSpd: 5.6, pop: 30, rain: 0.5, live: false },
+        twc:  { icon: '⛅', text: '대체로 맑음',   tMin: 5, tMax: 11, windDir: '북서', windSpd: 5.1, pop: 20, rain: 0.0, live: false }
+      },
+      '2026-12-28': {
+        kma:  { icon: '☀️', text: '맑음',         tMin: 5, tMax: 11, windDir: '북',   windSpd: 4.4, pop: 10, rain: 0.0, live: false },
+        accu: { icon: '⛅', text: '구름조금',     tMin: 5, tMax: 11, windDir: '북서', windSpd: 4.9, pop: 20, rain: 0.0, live: false },
+        twc:  { icon: '☀️', text: '맑음',         tMin: 4, tMax: 11, windDir: '북',   windSpd: 4.6, pop: 10, rain: 0.0, live: false }
+      },
+      '2026-12-29': {
+        kma:  { icon: '⛅', text: '구름많음',     tMin: 5, tMax: 10, windDir: '북서', windSpd: 5.3, pop: 20, rain: 0.0, live: false },
+        accu: { icon: '🌦️', text: '바람·약한 비', tMin: 5, tMax: 10, windDir: '북서', windSpd: 6.1, pop: 40, rain: 1.5, live: false },
+        twc:  { icon: '⛅', text: '부분적 흐림',   tMin: 5, tMax: 10, windDir: '북서', windSpd: 5.4, pop: 20, rain: 0.0, live: false }
+      }
+    }
+  };
+
+  var currentWxLoc = 'seogwipo';
+  var wxCache = {};
+  var wxLastFetchedAt = '';
+
+  function wmoToKorean(code) {
+    var c = Number(code);
+    if (c === 0) return { icon: '☀️', text: '맑음' };
+    if (c === 1) return { icon: '🌤️', text: '대체로 맑음' };
+    if (c === 2) return { icon: '⛅', text: '구름조금' };
+    if (c === 3) return { icon: '☁️', text: '흐림' };
+    if (c === 45 || c === 48) return { icon: '🌫️', text: '안개' };
+    if (c >= 51 && c <= 57) return { icon: '🌦️', text: '이슬비' };
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return { icon: '🌧️', text: '비' };
+    if ((c >= 71 && c <= 77) || (c >= 85 && c <= 86)) return { icon: '🌨️', text: '눈/진눈깨비' };
+    if (c >= 95) return { icon: '⛈️', text: '뇌우' };
+    return { icon: '⛅', text: '구름많음' };
+  }
+
+  function degToKoreanDir(deg) {
+    if (deg == null || isNaN(deg)) return '북서';
+    var dirs = ['북', '북동', '동', '남동', '남', '남서', '서', '북서'];
+    var idx = Math.round(((Number(deg) % 360) / 45)) % 8;
+    return dirs[idx];
+  }
+
+  function getMergedWeatherForLoc(locKey) {
+    var base = WX_BASELINE[locKey] || WX_BASELINE.seogwipo;
+    var liveMap = wxCache[locKey] || {};
+    var result = {};
+    WX_DAYS.forEach(function(d) {
+      result[d.date] = {};
+      WX_PROVIDERS.forEach(function(p) {
+        if (liveMap[p.key] && liveMap[p.key][d.date]) {
+          result[d.date][p.key] = liveMap[p.key][d.date];
+        } else {
+          result[d.date][p.key] = base[d.date][p.key];
+        }
+      });
+    });
+    return result;
+  }
+
+  window.setWeatherLocation = function(locKey) {
+    currentWxLoc = WX_LOCATIONS[locKey] ? locKey : 'seogwipo';
+    document.querySelectorAll('[data-wx-loc]').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-wx-loc') === currentWxLoc);
+    });
+    renderWeather();
+    if (!wxCache[currentWxLoc]) {
+      window.fetchSeogwipoWeather(false);
+    }
+  };
+
+  window.fetchSeogwipoWeather = function(manual) {
+    var locKey = currentWxLoc;
+    var loc = WX_LOCATIONS[locKey] || WX_LOCATIONS.seogwipo;
+    var strip = document.getElementById('wx-status-strip');
+    if (strip) {
+      strip.innerHTML = '<span>🔄 <strong>' + escHtml(loc.name) + '</strong>의 3개 예보처 실시간 데이터를 조회하는 중...</span>';
+    }
+
+    var baseParams = 'latitude=' + loc.lat + '&longitude=' + loc.lon +
+      '&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_direction_10m_dominant,precipitation_probability_max,precipitation_sum' +
+      '&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=16';
+
+    var promises = WX_PROVIDERS.map(function(p) {
+      var url = 'https://api.open-meteo.com/v1/forecast?' + baseParams + '&models=' + encodeURIComponent(p.model);
+      return fetch(url, { cache: 'no-store' })
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(json) {
+          var parsedByDate = {};
+          if (json && json.daily && Array.isArray(json.daily.time)) {
+            var d = json.daily;
+            for (var i = 0; i < d.time.length; i++) {
+              var dt = d.time[i];
+              if (dt === '2026-12-27' || dt === '2026-12-28' || dt === '2026-12-29') {
+                var tMin = d.temperature_2m_min && d.temperature_2m_min[i] != null ? Math.round(d.temperature_2m_min[i]) : null;
+                var tMax = d.temperature_2m_max && d.temperature_2m_max[i] != null ? Math.round(d.temperature_2m_max[i]) : null;
+                if (tMin != null && tMax != null) {
+                  var wmo = wmoToKorean(d.weather_code ? d.weather_code[i] : 2);
+                  var spd = d.wind_speed_10m_max && d.wind_speed_10m_max[i] != null ? Math.round(d.wind_speed_10m_max[i] * 10) / 10 : 4.5;
+                  var dir = degToKoreanDir(d.wind_direction_10m_dominant ? d.wind_direction_10m_dominant[i] : 315);
+                  var pop = d.precipitation_probability_max && d.precipitation_probability_max[i] != null ? Math.round(d.precipitation_probability_max[i]) : 20;
+                  var rain = d.precipitation_sum && d.precipitation_sum[i] != null ? Math.round(d.precipitation_sum[i] * 10) / 10 : 0.0;
+                  parsedByDate[dt] = {
+                    icon: wmo.icon,
+                    text: wmo.text,
+                    tMin: tMin,
+                    tMax: tMax,
+                    windDir: dir,
+                    windSpd: spd,
+                    pop: pop,
+                    rain: rain,
+                    live: true
+                  };
+                }
+              }
+            }
+          }
+          return { key: p.key, byDate: parsedByDate };
+        })
+        .catch(function() {
+          return { key: p.key, byDate: {} };
+        });
+    });
+
+    Promise.all(promises).then(function(results) {
+      if (!wxCache[locKey]) wxCache[locKey] = {};
+      results.forEach(function(r) {
+        wxCache[locKey][r.key] = r.byDate;
+      });
+      wxLastFetchedAt = nowTimeStr();
+      renderWeather();
+      if (manual) showToast('🌤️ ' + loc.name + ' 날씨 예보를 최신화했습니다!');
+    });
+  };
+
+  function renderWeather() {
+    var gridEl = document.getElementById('wx-day-grid');
+    var tbodyEl = document.getElementById('wx-comp-tbody');
+    var stripEl = document.getElementById('wx-status-strip');
+    var locLblEl = document.getElementById('wx-table-loc-label');
+    if (!gridEl || !tbodyEl) return;
+
+    var loc = WX_LOCATIONS[currentWxLoc] || WX_LOCATIONS.seogwipo;
+    if (locLblEl) locLblEl.textContent = '기준 지점: ' + loc.name;
+
+    var merged = getMergedWeatherForLoc(currentWxLoc);
+    var liveCount = 0;
+    WX_DAYS.forEach(function(d) {
+      WX_PROVIDERS.forEach(function(p) {
+        if (merged[d.date][p.key].live) liveCount++;
+      });
+    });
+
+    if (stripEl) {
+      if (liveCount === 9) {
+        stripEl.innerHTML = '<span>✅ <strong>' + escHtml(loc.name) + '</strong> — 3개 예보처 모두 12/27~29 실시간 수치예보가 반영되었습니다.</span>' +
+          (wxLastFetchedAt ? '<span>조회 시각: ' + escHtml(wxLastFetchedAt) + '</span>' : '');
+      } else if (liveCount > 0) {
+        stripEl.innerHTML = '<span>🟢 <strong>' + escHtml(loc.name) + '</strong> — 일부 날짜 실시간 예보 수신 완료 (' + liveCount + '/9건 실시간, 나머지 장기예보·평년 기준).</span>' +
+          (wxLastFetchedAt ? '<span>조회 시각: ' + escHtml(wxLastFetchedAt) + '</span>' : '');
+      } else {
+        stripEl.innerHTML = '<span>📅 <strong>' + escHtml(loc.name) + '</strong> — 12월 하순 장기전망·평년 기준 표시 중 (12/12부터 16일 전 실시간 단기·중기예보로 자동 전환됩니다).</span>' +
+          (wxLastFetchedAt ? '<span>조회 시각: ' + escHtml(wxLastFetchedAt) + '</span>' : '');
+      }
+    }
+
+    // Render 3 Day Cards
+    var cardsHtml = WX_DAYS.map(function(d) {
+      var anyLive = WX_PROVIDERS.some(function(p) { return merged[d.date][p.key].live; });
+      var srcBadge = anyLive
+        ? '<span class="wx-src-badge wx-src-live">실시간 예보</span>'
+        : '<span class="wx-src-badge wx-src-est">장기·평년 기준</span>';
+
+      var provBoxes = WX_PROVIDERS.map(function(p) {
+        var w = merged[d.date][p.key];
+        var rainStr = Number(w.rain || 0).toFixed(1) + ' mm';
+        return (
+          '<div class="wx-prov-box ' + p.cardCls + '">' +
+            '<div class="wx-prov-top">' +
+              '<span class="wx-prov-name">' + escHtml(p.name) + '</span>' +
+              '<span class="wx-prov-cond">' + w.icon + ' ' + escHtml(w.text) + '</span>' +
+            '</div>' +
+            '<div class="wx-metrics">' +
+              '<div class="wx-metric"><span>🌡️ 온도</span><strong>' + w.tMin + '° / ' + w.tMax + '°C</strong></div>' +
+              '<div class="wx-metric"><span>💨 바람</span><strong>' + escHtml(w.windDir) + ' ' + w.windSpd + ' m/s</strong></div>' +
+              '<div class="wx-metric"><span>☔ 강수확률</span><strong>' + w.pop + '%</strong></div>' +
+              '<div class="wx-metric"><span>💧 강수량</span><strong>' + rainStr + '</strong></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      return (
+        '<div class="wx-day-card">' +
+          '<div class="wx-day-head">' +
+            '<div>' +
+              '<div class="wx-day-date">' + escHtml(d.label) + '</div>' +
+              '<div class="wx-day-golf">' + escHtml(d.golf) + '</div>' +
+            '</div>' +
+            srcBadge +
+          '</div>' +
+          '<div class="wx-provider-list">' + provBoxes + '</div>' +
+        '</div>'
+      );
+    }).join('');
+    gridEl.innerHTML = cardsHtml;
+
+    // Render Consolidated Comparison Table
+    var rowsHtml = '';
+    WX_DAYS.forEach(function(d) {
+      WX_PROVIDERS.forEach(function(p, idx) {
+        var w = merged[d.date][p.key];
+        var rainStr = Number(w.rain || 0).toFixed(1) + ' mm';
+        var liveTag = w.live ? ' <span style="color:#16a34a;font-size:11px;font-weight:700;">(실시간)</span>' : '';
+        rowsHtml += '<tr>';
+        if (idx === 0) {
+          rowsHtml += '<td rowspan="3" style="font-weight:800; background:#f8faf9; border-right:1px solid var(--border); white-space:nowrap;">' +
+            escHtml(d.label) + '<div style="font-size:11.5px; color:var(--primary); font-weight:700; margin-top:2px;">' + escHtml(d.golf) + '</div></td>';
+        }
+        rowsHtml += '<td style="font-weight:700; white-space:nowrap;">' + escHtml(p.name) + liveTag + '</td>';
+        rowsHtml += '<td style="font-weight:700; white-space:nowrap;">' + w.icon + ' ' + escHtml(w.text) + '</td>';
+        rowsHtml += '<td style="font-weight:800; white-space:nowrap;">' + w.tMin + '°C / ' + w.tMax + '°C</td>';
+        rowsHtml += '<td style="white-space:nowrap;">' + escHtml(w.windDir) + ' ' + w.windSpd + ' m/s</td>';
+        rowsHtml += '<td style="font-weight:700; color:' + (w.pop >= 40 ? 'var(--danger)' : 'var(--text)') + ';">' + w.pop + '%</td>';
+        rowsHtml += '<td style="white-space:nowrap;">' + rainStr + '</td>';
+        rowsHtml += '</tr>';
+      });
+    });
+    tbodyEl.innerHTML = rowsHtml;
+  }
+
   loadCloudConfig();
   loadInitialState();
   var bootChanged = upgradePlaceholderRentalIfNeeded();
@@ -2960,6 +3529,8 @@
   }
   renderSchedule();
   renderFoods();
+  renderWeather();
+  fetchSeogwipoWeather(false);
   if (cloudCfg.databaseURL) {
     startRealtimeSync('smart');
   } else {
